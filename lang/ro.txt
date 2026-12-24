@@ -1,0 +1,55 @@
+ferloom: aplicații mici și rapide pentru Windows
+Un Windows|mai suportabil.
+Salut, sunt ferloom, programator din Polonia. Scriu aplicații mici și rapide și mă cert cu tot ce îți mănâncă RAM-ul degeaba. Apropo, logoul se învârte. Prinde-l.
+Întâi|bateriile.
+Mouse-ul moare mereu în cel mai prost moment. Așa că i-am pus bateria în bara de activități, lângă ceas. La fel și căștile, tastatura și controllerul. Gratuit, open source și scris în Rust.
+Vezi BatteryHub
+Îmi știe mouse-ul?
+Pur și simplu stă acolo. Asta e ideea.
+A început ca un mic instrument. Acum are {d} descărcări, {s} stele pe GitHub, {l} limbi și un Discord plin de oameni cu mouse-uri foarte ciudate.
+Apoi,|Windows.
+Hai, învârte-l. Doar nu da clic de cinci ori.
+Încă se gătește
+Un optimizator pentru Windows 11. Alegi un plan, apeși Start și te duci să-ți faci o cafea. Oprește urmărirea, reclamele și lucrurile din fundal, aruncă aplicațiile pe care nu le-a cerut nimeni și le instalează pe cele pe care chiar le folosești.
+Încă nu există o dată. Iese când e gata, nu când spune calendarul.
+Urmărește pe Discord
+Telemetrie
+Reclame într-un sistem plătit
+Widgeturi pe care nu le deschide nimeni
+OneDrive, din nou
+Telemetrie
+Reclame
+Widgeturi
+„Date de diagnosticare”
+Aplicații sugerate
+Vremea în Fahrenheit
+Copie de rezervă la foldere?
+ahh, liniște.
+Capturi dintr-o versiune de test. Se vor mai schimba lucruri.
+Tot pe biroul meu
+O telecomandă minusculă pentru muzică, în zona de notificare. Rust, încă în lucru.
+Un site pentru gestionarea certificatelor Apple. Da, tipul cu Windows a făcut ceva pentru Apple.
+Pune moduri în GTA V și le scoate la loc. Două butoane, zero drame.
+Un panou fals de boți Twitch. Nu face absolut nimic, dar o face cu stil.
+E rândul|tău.
+Salvează ca fundal
+Ai un mouse ciudat? [Treci pe la noi.]
+Erori, idei și dispozitive noi ajung toate pe același Discord: ferloom lab. Programez pe Windows și Arch (da, btw).
+Online acum: {n}.
+Fă-mi cinste cu o cafea
+Ai dat clic pe Windows de cinci ori și s-a supărat. Nu colectăm absolut nimic, iar apoi te poți întoarce.
+E doar o glumă, PC-ul tău e bine. Dă clic oriunde. Cod: ȚI_AM_SPUS_EU
+Porecla ta
+salut
+Browserul nu vrea să-mi spună câtă baterie ai, așa că pe asta am inventat-o.
+E a ta, în direct: 100% și în priză. Plictisitor, dar respectabil.
+E a ta, în direct: {n}%.
+E a ta, în direct: {n}%, se încarcă.
+E a ta, în direct: {n}%. Caută un cablu.
+0%. Clic pentru încărcare.
+Apasă-le. E doar un site, nu poate strica nimic.
+Parcă e deja mai ușor.
+La jumătate.
+Încă unul. Știi tu care.
+Cam asta e aplicația. Doar că are mult mai multe comutatoare.
+Limbă

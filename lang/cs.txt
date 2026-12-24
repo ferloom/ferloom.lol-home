@@ -1,0 +1,55 @@
+ferloom: malé, rychlé aplikace pro Windows
+Windows, co|míň štvou.
+Ahoj, jsem ferloom, vývojář z Polska. Píšu malé, rychlé aplikace a hádám se se vším, co ti bezdůvodně žere RAM. Logo se mimochodem točí. Chyť ho.
+Nejdřív|baterie.
+Myš vždycky umře v tu nejhorší chvíli. Tak jsem její baterii dal na hlavní panel, hned vedle hodin. Sluchátka, klávesnici i ovladač taky. Zdarma, s otevřeným kódem a napsané v Rustu.
+Mrkni na BatteryHub
+Zná moji myš?
+Prostě tam sedí. O to jde.
+Začalo to jako malý nástroj. Teď má {d} stažení, {s} hvězdiček na GitHubu, {l} jazyků a Discord plný lidí s hodně zvláštními myšmi.
+A teď|Windows.
+Klidně toč. Jen neklikej pětkrát.
+Ještě se vaří
+Optimalizátor pro Windows 11. Vybereš plán, klikneš na Start a jdeš si uvařit kávu. Vypne sledování, reklamy a věci na pozadí, vyhodí aplikace, o které nikdo nestál, a nainstaluje ty, které opravdu používáš.
+Datum vydání zatím není. Vyjde, až to bude hotové, ne až to řekne kalendář.
+Sleduj na Discordu
+Telemetrie
+Reklamy v zaplaceném systému
+Widgety, které nikdo neotvírá
+OneDrive, zase
+Telemetrie
+Reklamy
+Widgety
+„Diagnostická data“
+Navrhované aplikace
+Počasí ve Fahrenheitech
+Zálohovat složky?
+ách, ticho.
+Snímky z testovací verze. Ještě se to bude měnit.
+Co ještě mám na stole
+Malinký ovladač hudby v oznamovací oblasti. Rust, pořád se staví.
+Web na správu certifikátů Apple. Ano, ten od Windows udělal něco pro Apple.
+Dá módy do GTA V a zase je vyndá. Dvě tlačítka, žádné drama.
+Falešný panel botů pro Twitch. Nedělá vůbec nic, ale vypadá u toho skvěle.
+Teď|ty.
+Uložit jako tapetu
+Máš divnou myš? [Přijď pokecat.]
+Chyby, nápady i nová zařízení míří na jeden Discord: ferloom lab. Programuju na Windows a Archu (jo, btw).
+Právě online: {n}.
+Kup mi kávu
+Pět kliknutí na Windows a je uražený. Nesbíráme vůbec nic a pak se můžeš vrátit.
+Jen vtip, počítač je v pořádku. Klikni kamkoli. Kód: JÁ_TO_ŘÍKAL
+Tvoje přezdívka
+ahoj
+Prohlížeč mi nechce říct, kolik máš baterie, tak jsem si tuhle vymyslel.
+Tohle je tvoje, živě: 100 % a na kabelu. Nuda, ale respekt.
+Tohle je tvoje, živě: {n} %.
+Tohle je tvoje, živě: {n} %, nabíjí se.
+Tohle je tvoje, živě: {n} %. Najdi kabel.
+0 %. Klikni a nabiju.
+Cvakej, je to jen web. Nic nerozbiješ.
+Hned je to lehčí.
+Půlka za tebou.
+Ještě jeden. Víš který.
+To je v podstatě celá aplikace. Jen přepínačů má mnohem víc.
+Jazyk

@@ -1,0 +1,55 @@
+ferloom: app piccole e veloci per Windows
+Windows, ma|meno irritante.
+Ciao, sono ferloom, sviluppatore polacco. Scrivo app piccole e veloci e litigo con tutto ciò che ti mangia la RAM senza motivo. Il logo gira, comunque. Afferralo.
+Prima|le batterie.
+Il mouse muore sempre nel momento peggiore. Così ho messo la sua batteria sulla barra delle applicazioni, accanto all'orologio. Anche cuffie, tastiera e controller. Gratis, open source e scritto in Rust.
+Scopri BatteryHub
+Conosce il mio mouse?
+Sta lì e basta. È questo il bello.
+È nato come un piccolo strumento. Ora ha {d} download, {s} stelle su GitHub, {l} lingue e un Discord pieno di gente con mouse stranissimi.
+Poi,|Windows.
+Dai, fallo girare. Basta non cliccarlo cinque volte.
+Ancora sul fuoco
+Un ottimizzatore per Windows 11. Scegli un piano, premi Start e vai a farti un caffè. Spegne tracciamento, pubblicità e roba in background, butta le app che nessuno ha chiesto e installa quelle che usi davvero.
+Non c'è ancora una data. Esce quando è pronto, non quando lo dice il calendario.
+Seguilo su Discord
+Telemetria
+Pubblicità in un sistema pagato
+Widget che nessuno apre
+OneDrive, di nuovo
+Telemetria
+Pubblicità
+Widget
+«Dati di diagnostica»
+App suggerite
+Meteo in Fahrenheit
+Backup delle cartelle?
+ahh, silenzio.
+Schermate di una versione di prova. Qualcosa cambierà ancora.
+Sempre sulla mia scrivania
+Un minuscolo telecomando per la musica nell'area di notifica. Rust, ancora in lavorazione.
+Un sito per gestire i certificati Apple. Sì, quello di Windows ha fatto una cosa per Apple.
+Mette le mod in GTA V e le toglie. Due pulsanti, zero drammi.
+Un finto pannello di bot per Twitch. Non fa assolutamente nulla, ma lo fa con stile.
+Ora tocca|a te.
+Salva come sfondo
+Un mouse strano? [Passa a salutare.]
+Bug, idee e nuovi dispositivi finiscono tutti sullo stesso Discord: ferloom lab. Programmo su Windows e Arch (sì, btw).
+Online adesso: {n}.
+Offrimi un caffè
+Hai cliccato Windows cinque volte e si è offeso. Non stiamo raccogliendo assolutamente nulla, poi puoi tornare indietro.
+È uno scherzo, il PC sta bene. Clicca dove vuoi. Codice: TE_L_AVEVO_DETTO
+Il tuo nick
+ciao
+Il browser non vuole dirmi quanta batteria hai, quindi questa è inventata.
+È la tua, dal vivo: 100% e in carica. Noioso, ma rispettabile.
+È la tua, dal vivo: {n}%.
+È la tua, dal vivo: {n}%, in carica.
+È la tua, dal vivo: {n}%. Cerca un cavo.
+0%. Clicca per ricaricare.
+Provali. È solo un sito, non può rompere niente.
+Già più leggero.
+Sei a metà.
+Ancora uno. Sai quale.
+In pratica l'app è questa. Solo con molti più interruttori.
+Lingua

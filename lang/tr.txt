@@ -1,0 +1,55 @@
+ferloom: küçük, hızlı Windows uygulamaları
+Daha az sinir|bozan Windows.
+Selam, ben ferloom, Polonyalı bir geliştiriciyim. Küçük, hızlı uygulamalar yazar, RAM'ini sebepsiz yiyen her şeyle kavga ederim. Bu arada logo dönüyor. Tut bakalım.
+Önce|piller.
+Faren hep en kötü anda kapanır. Ben de pilini görev çubuğuna, saatin yanına koydum. Kulaklık, klavye ve oyun kumandası da orada. Ücretsiz, açık kaynak ve Rust ile yazıldı.
+BatteryHub'a bak
+Faremi tanıyor mu?
+Öylece duruyor. Olay da bu.
+Küçük bir araç olarak başladı. Şimdi {d} indirme, GitHub'da {s} yıldız, {l} dil ve çok tuhaf fareleri olan insanlarla dolu bir Discord'u var.
+Sonra|Windows.
+Çevir gitsin. Yeter ki beş kere tıklama.
+Hâlâ pişiyor
+Windows 11 için bir iyileştirici. Bir plan seç, Start'a bas, kahveni yap. Takibi, reklamları ve arka plandaki işleri kapatır, kimsenin istemediği uygulamaları atar, gerçekten kullandıklarını kurar.
+Henüz çıkış tarihi yok. Takvim söyleyince değil, hazır olunca çıkacak.
+Discord'da takip et
+Telemetri
+Parasını ödediğin sistemde reklam
+Kimsenin açmadığı widget'lar
+Yine OneDrive
+Telemetri
+Reklamlar
+Widget'lar
+“Tanılama verileri”
+Önerilen uygulamalar
+Fahrenheit hava durumu
+Klasörler yedeklensin mi?
+ohh, sessizlik.
+Görüntüler test sürümünden. Daha değişecek.
+Masamda başka ne var
+Sistem tepsisinde duran minicik bir müzik kumandası. Rust, hâlâ yapım aşamasında.
+Apple sertifikalarını yönetmek için bir site. Evet, Windows'çu adam Apple işi yaptı.
+GTA V'e mod koyar, sonra geri çıkarır. İki düğme, sıfır dram.
+Sahte bir Twitch bot paneli. Hiçbir şey yapmaz ama harika görünür.
+Sıra|sende.
+Duvar kâğıdı kaydet
+Tuhaf bir faren mi var? [Gel selam ver.]
+Hatalar, fikirler ve yeni cihazlar hep aynı Discord'a gelir: ferloom lab. Windows ve Arch'ta kod yazıyorum (evet, btw).
+Şu an çevrimiçi: {n}.
+Bana kahve ısmarla
+Windows'a beş kere tıkladın ve küstü. Kesinlikle hiçbir şey toplamıyoruz, sonra geri dönebilirsin.
+Sadece şaka, bilgisayarın iyi. Herhangi bir yere tıkla. Kod: DEMİŞTİM
+Takma adın
+selam
+Tarayıcın ne kadar pilin olduğunu söylemiyor, o yüzden bunu uydurdum.
+Bu seninki, canlı: %100 ve fişte. Sıkıcı ama saygıdeğer.
+Bu seninki, canlı: %{n}.
+Bu seninki, canlı: %{n}, şarj oluyor.
+Bu seninki, canlı: %{n}. Bir kablo bul.
+%0. Şarj için tıkla.
+Bas gitsin. Bu sadece bir site, hiçbir şeyi bozamaz.
+Şimdiden hafifledi.
+Yarısı bitti.
+Bir tane daha. Hangisi, biliyorsun.
+Uygulama aşağı yukarı bu. Sadece çok daha fazla düğmesi var.
+Dil

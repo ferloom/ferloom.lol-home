@@ -1,0 +1,55 @@
+ferloom: apps pequeñas y rápidas para Windows
+Windows, pero|menos pesado.
+Hola, soy ferloom, programador de Polonia. Hago apps pequeñas y rápidas y me peleo con todo lo que se come tu RAM sin motivo. El logo gira, por cierto. Agárralo.
+Primero,|baterías.
+Tu ratón siempre muere en el peor momento. Por eso puse su batería en la barra de tareas, junto al reloj. También la de los auriculares, el teclado y el mando. Gratis, de código abierto y escrito en Rust.
+Ver BatteryHub
+¿Conoce mi ratón?
+Está ahí y ya. De eso se trata.
+Empezó como una herramienta pequeña. Ahora tiene {d} descargas, {s} estrellas en GitHub, {l} idiomas y un Discord lleno de gente con ratones muy raros.
+Y ahora,|Windows.
+Venga, gíralo. Pero no le hagas clic cinco veces.
+Todavía en el horno
+Un optimizador para Windows 11. Eliges un plan, pulsas Start y te vas a por un café. Apaga el rastreo, los anuncios y lo que corre de fondo, echa las apps que nadie pidió e instala las que usas de verdad.
+Aún no hay fecha. Saldrá cuando esté listo, no cuando lo diga un calendario.
+Síguelo en Discord
+Telemetría
+Anuncios en un sistema de pago
+Widgets que nadie abre
+OneDrive, otra vez
+Telemetría
+Anuncios
+Widgets
+«Datos de diagnóstico»
+Apps sugeridas
+El tiempo en Fahrenheit
+¿Copia de tus carpetas?
+ahh, silencio.
+Capturas de una versión de prueba. Aún cambiarán cosas.
+También en mi mesa
+Un mando diminuto para tu música que vive en la bandeja del sistema. Rust, aún en obras.
+Una web para gestionar certificados de Apple. Sí, el de Windows hizo algo para Apple.
+Mete mods en GTA V y los vuelve a sacar. Dos botones, cero dramas.
+Un panel falso de bots de Twitch. No hace nada de nada, pero qué bien le queda.
+Ahora|tú.
+Guardar como fondo
+¿Un ratón raro? [Pásate a saludar.]
+Errores, ideas y dispositivos nuevos van todos al mismo Discord: ferloom lab. Programo en Windows y Arch (sí, btw).
+En línea ahora: {n}.
+Invítame a un café
+Has hecho clic cinco veces en Windows y se ha enfadado. No estamos recopilando absolutamente nada, y luego podrás volver.
+Es broma, tu PC está bien. Haz clic donde sea. Código: TE_LO_DIJE
+Tu apodo
+hola
+Tu navegador no quiere decirme cuánta batería tienes, así que esta me la he inventado.
+Es la tuya, en directo: 100 % y enchufado. Aburrido, pero respetable.
+Es la tuya, en directo: {n} %.
+Es la tuya, en directo: {n} %, cargando.
+Es la tuya, en directo: {n} %. Busca un cable.
+0 %. Clic para recargar.
+Púlsalos. Es solo una web, no puede romper nada.
+Ya va más ligero.
+Vas por la mitad.
+Uno más. Ya sabes cuál.
+Eso es básicamente la app. Solo que con muchos más interruptores.
+Idioma

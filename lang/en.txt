@@ -1,0 +1,55 @@
+ferloom: small, fast Windows apps
+I make Windows|less annoying.
+Hi, I'm ferloom, a developer from Poland. I write small, fast apps and pick fights with anything that eats your RAM for no reason. The logo spins, by the way. Grab it.
+First,|batteries.
+Your mouse always dies in the worst possible moment. So I put its battery right on the taskbar, next to the clock. Headset, keyboard and controller too. It's free, open source and written in Rust.
+Check out BatteryHub
+Does it know my mouse?
+It just sits there. That's the point.
+It started as a small tool. Now it has {d} downloads, {s} stars on GitHub, {l} languages and a Discord full of people with very unusual mice.
+Then,|Windows.
+Go on, spin it. Just don't click it five times.
+Still cooking
+A Windows 11 optimizer. Pick a plan, hit Start, go make a coffee. It switches off the tracking, the ads and the background stuff, throws out the apps you never asked for and installs the ones you actually use.
+There's no release date yet. It comes out when it's ready, not when a calendar says so.
+Follow it on Discord
+Telemetry
+Ads in a system you paid for
+Widgets nobody opens
+OneDrive, again
+Telemetry
+Ads
+Widgets
+“Diagnostic data”
+Suggested apps
+Weather in Fahrenheit
+Back up your folders?
+ahh, quiet.
+Screenshots from a test build. Things will still move around.
+Also on my desk
+A tiny music player remote that lives in the system tray. Rust, still being built.
+A site for managing Apple signing certificates. Yes, the Windows guy made an Apple thing.
+Puts mods into GTA V and takes them out again. Two buttons, no drama.
+A fake Twitch bot panel. It does nothing at all, but it looks great doing it.
+Your|turn.
+Save as wallpaper
+Got a weird mouse? [Come say hi.]
+Bugs, ideas and new devices all land on the same Discord: ferloom lab. I code on Windows and Arch (yes, btw).
+Online right now: {n}.
+Buy me a coffee
+You clicked Windows five times and it got upset. We're collecting absolutely nothing, and then you can go back.
+Just a joke, your PC is fine. Click anywhere. Stop code: TOLD_YOU_SO
+Your nickname
+hi
+Your browser won't tell me how much battery you have, so I made this one up.
+That's yours, live: 100% and plugged in. Boring, but respectable.
+That's yours, live: {n}%.
+That's yours, live: {n}%, charging.
+That's yours, live: {n}%. Go find a cable.
+0%. Click to recharge.
+Flip them. It's only a website, it can't break anything.
+Feels lighter already.
+Halfway there.
+One more. You know which one.
+That's pretty much the app. Just with a lot more switches.
+Language

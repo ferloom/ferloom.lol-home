@@ -1,0 +1,55 @@
+ferloom : des petites applis rapides pour Windows
+Un Windows|moins pénible.
+Salut, moi c'est ferloom, développeur polonais. J'écris de petites applis rapides et je m'en prends à tout ce qui bouffe ta RAM sans raison. Au fait, le logo tourne. Attrape-le.
+D'abord,|les batteries.
+Ta souris meurt toujours au pire moment. J'ai donc mis sa batterie dans la barre des tâches, à côté de l'horloge. Le casque, le clavier et la manette aussi. Gratuit, open source et écrit en Rust.
+Voir BatteryHub
+Connaît-il ma souris ?
+C'est juste là. C'est le but.
+Au départ, c'était un petit outil. Maintenant, il a {d} téléchargements, {s} étoiles sur GitHub, {l} langues et un Discord plein de gens aux souris très étranges.
+Ensuite,|Windows.
+Vas-y, fais-le tourner. Mais ne clique pas dessus cinq fois.
+Ça mijote encore
+Un optimiseur pour Windows 11. Choisis un plan, clique sur Start et va te faire un café. Il coupe le pistage, les pubs et ce qui tourne en fond, vire les applis que personne n'a demandées et installe celles que tu utilises vraiment.
+Pas encore de date de sortie. Ça sortira quand ce sera prêt, pas quand un calendrier le dira.
+Suivre sur Discord
+Télémétrie
+Des pubs dans un système payant
+Des widgets que personne n'ouvre
+OneDrive, encore
+Télémétrie
+Pubs
+Widgets
+« Données de diagnostic »
+Applis suggérées
+Météo en Fahrenheit
+Sauvegarder vos dossiers ?
+ahh, le calme.
+Captures d'une version de test. Ça va encore bouger.
+Aussi sur mon bureau
+Une mini-télécommande pour ta musique, dans la zone de notification. En Rust, encore en chantier.
+Un site pour gérer des certificats Apple. Oui, le gars de Windows a fait un truc pour Apple.
+Met des mods dans GTA V et les retire. Deux boutons, zéro drame.
+Un faux panneau de bots Twitch. Il ne fait absolument rien, mais avec classe.
+À toi|de jouer.
+Enregistrer en fond d'écran
+Une souris bizarre ? [Passe dire bonjour.]
+Bugs, idées et nouveaux appareils arrivent tous sur le même Discord : ferloom lab. Je code sous Windows et Arch (oui, btw).
+En ligne : {n}.
+Offre-moi un café
+Tu as cliqué cinq fois sur Windows et il s'est vexé. On ne collecte absolument rien, et ensuite tu pourras repartir.
+C'est une blague, ton PC va bien. Clique n'importe où. Code : JE_TE_L_AVAIS_DIT
+Ton pseudo
+salut
+Ton navigateur refuse de me dire ta batterie, alors j'ai inventé celle-ci.
+C'est la tienne, en direct : 100 % et branchée. Ennuyeux, mais respectable.
+C'est la tienne, en direct : {n} %.
+C'est la tienne, en direct : {n} %, en charge.
+C'est la tienne, en direct : {n} %. Trouve un câble.
+0 %. Clique pour recharger.
+Bascule-les. C'est juste un site, il ne peut rien casser.
+Déjà plus léger.
+À mi-chemin.
+Encore un. Tu sais lequel.
+En gros, c'est ça l'appli. Avec beaucoup plus d'interrupteurs.
+Langue

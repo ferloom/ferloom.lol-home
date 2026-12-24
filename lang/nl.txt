@@ -1,0 +1,55 @@
+ferloom: kleine, snelle Windows-apps
+Windows, maar|minder irritant.
+Hoi, ik ben ferloom, ontwikkelaar uit Polen. Ik schrijf kleine, snelle apps en zoek ruzie met alles wat zonder reden je RAM opvreet. Het logo draait trouwens. Pak maar vast.
+Eerst|batterijen.
+Je muis gaat altijd dood op het slechtste moment. Dus zette ik de batterij op de taakbalk, naast de klok. Headset, toetsenbord en controller ook. Gratis, open source en geschreven in Rust.
+Bekijk BatteryHub
+Kent het mijn muis?
+Het zit daar gewoon. Dat is het idee.
+Het begon als een klein tooltje. Nu heeft het {d} downloads, {s} sterren op GitHub, {l} talen en een Discord vol mensen met heel bijzondere muizen.
+En dan|Windows.
+Draai er maar aan. Alleen niet vijf keer klikken.
+Pruttelt nog
+Een optimizer voor Windows 11. Kies een plan, klik op Start en ga koffie zetten. Hij zet tracking, reclame en achtergrondzooi uit, gooit apps weg waar niemand om vroeg en installeert wat je echt gebruikt.
+Er is nog geen datum. Het komt uit als het klaar is, niet als de kalender dat zegt.
+Volg het op Discord
+Telemetrie
+Reclame in een betaald systeem
+Widgets die niemand opent
+OneDrive, alweer
+Telemetrie
+Reclame
+Widgets
+“Diagnostische gegevens”
+Voorgestelde apps
+Weer in Fahrenheit
+Back-up van je mappen?
+ahh, rust.
+Schermafbeeldingen van een testversie. Er verandert nog van alles.
+Ook op mijn bureau
+Een piepkleine muziekbediening in het systeemvak. Rust, nog in aanbouw.
+Een site om Apple-certificaten te beheren. Ja, die Windows-gast maakte iets voor Apple.
+Zet mods in GTA V en haalt ze er weer uit. Twee knoppen, geen drama.
+Een nep-botpaneel voor Twitch. Het doet helemaal niets, maar wel met stijl.
+Nu|jij.
+Opslaan als achtergrond
+Een rare muis? [Kom gedag zeggen.]
+Bugs, ideeën en nieuwe apparaten komen allemaal op dezelfde Discord: ferloom lab. Ik programmeer op Windows en Arch (ja, btw).
+Nu online: {n}.
+Trakteer me op koffie
+Je klikte vijf keer op Windows en nu is het beledigd. We verzamelen helemaal niets, daarna mag je terug.
+Grapje, je pc is in orde. Klik ergens. Stopcode: IK_ZEI_HET_NOG
+Je nickname
+hoi
+Je browser wil niet zeggen hoeveel batterij je hebt, dus deze heb ik verzonnen.
+Dit is die van jou, live: 100% en aan de lader. Saai, maar netjes.
+Dit is die van jou, live: {n}%.
+Dit is die van jou, live: {n}%, aan het laden.
+Dit is die van jou, live: {n}%. Zoek een kabel.
+0%. Klik om op te laden.
+Zet ze om. Het is maar een site, er gaat niets stuk.
+Voelt al lichter.
+Halverwege.
+Nog eentje. Je weet welke.
+Dat is zo'n beetje de app. Alleen met veel meer schakelaars.
+Taal

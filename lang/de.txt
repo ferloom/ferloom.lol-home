@@ -1,0 +1,55 @@
+ferloom: kleine, schnelle Windows-Apps
+Windows, das|weniger nervt.
+Hi, ich bin ferloom, Entwickler aus Polen. Ich schreibe kleine, schnelle Apps und lege mich mit allem an, was grundlos deinen RAM frisst. Das Logo dreht sich übrigens. Greif zu.
+Zuerst|Akkus.
+Deine Maus stirbt immer im blödesten Moment. Also sitzt ihr Akkustand jetzt in der Taskleiste, direkt neben der Uhr. Headset, Tastatur und Controller auch. Kostenlos, Open Source und in Rust geschrieben.
+BatteryHub ansehen
+Kennt es meine Maus?
+Es sitzt einfach da. Genau darum geht's.
+Angefangen hat es als kleines Tool. Jetzt hat es {d} Downloads, {s} Sterne auf GitHub, {l} Sprachen und einen Discord voller Leute mit sehr ungewöhnlichen Mäusen.
+Und nun|Windows.
+Dreh ruhig dran. Nur bitte nicht fünfmal anklicken.
+Köchelt noch
+Ein Optimierer für Windows 11. Plan auswählen, auf Start klicken, Kaffee holen. Er schaltet Tracking, Werbung und Hintergrundkram ab, wirft Apps raus, die niemand wollte, und installiert die, die du wirklich nutzt.
+Ein Datum gibt es noch nicht. Es kommt, wenn es fertig ist, nicht wenn der Kalender es sagt.
+Auf Discord verfolgen
+Telemetrie
+Werbung in einem bezahlten System
+Widgets, die niemand öffnet
+OneDrive, schon wieder
+Telemetrie
+Werbung
+Widgets
+„Diagnosedaten“
+Empfohlene Apps
+Wetter in Fahrenheit
+Ordner sichern?
+ahh, Ruhe.
+Screenshots aus einer Testversion. Da ändert sich noch was.
+Auch auf meinem Tisch
+Eine winzige Musikfernbedienung im Infobereich. Rust, noch im Bau.
+Eine Seite zum Verwalten von Apple-Zertifikaten. Ja, der Windows-Typ hat was für Apple gebaut.
+Packt Mods in GTA V und holt sie wieder raus. Zwei Knöpfe, kein Drama.
+Ein falsches Twitch-Bot-Panel. Es tut rein gar nichts, sieht dabei aber toll aus.
+Jetzt|du.
+Als Hintergrund speichern
+Seltsame Maus? [Komm vorbei.]
+Fehler, Ideen und neue Geräte landen alle auf demselben Discord: ferloom lab. Ich programmiere auf Windows und Arch (ja, btw).
+Gerade online: {n}.
+Spendier mir einen Kaffee
+Du hast Windows fünfmal angeklickt und jetzt ist es beleidigt. Wir sammeln absolut nichts, danach darfst du zurück.
+Nur ein Scherz, deinem PC geht's gut. Klick irgendwohin. Stoppcode: HAB_ICH_DOCH_GESAGT
+Dein Nickname
+hey
+Dein Browser verrät mir deinen Akkustand nicht, also ist dieser hier erfunden.
+Das ist deiner, live: 100 % und am Kabel. Langweilig, aber respektabel.
+Das ist deiner, live: {n} %.
+Das ist deiner, live: {n} %, lädt.
+Das ist deiner, live: {n} %. Hol ein Kabel.
+0 %. Klick zum Aufladen.
+Leg sie um. Ist nur eine Website, da geht nichts kaputt.
+Fühlt sich schon leichter an.
+Halbzeit.
+Noch einer. Du weißt schon, welcher.
+Das ist im Grunde die App. Nur mit viel mehr Schaltern.
+Sprache

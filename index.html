@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ferloom: small, fast Windows apps</title>
+<meta name="description" content="I'm ferloom. I make BatteryHub, a battery monitor for wireless gear, and I'm building Fresh11, a Windows 11 optimizer.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="ferloom">
+<meta property="og:description" content="Small, fast Windows apps. Home of BatteryHub and, soon, Fresh11.">
+<meta property="og:image" content="https://ferloom.lol/img/icon.png">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&display=swap">
+<script>
+// The language: the one picked here or on the BatteryHub page, else the first one the browser asks for that there is a translation of.
+let LANG = (() => {
+  const all = 'bn cs de en es fr hu id it ja ko nl pl pt-BR ro ru sv th tr uk vi zh-CN zh-TW'.split(' ');
+  try { const l = localStorage.getItem('lang'); if (all.includes(l)) return l; } catch {}
+  for (const l of navigator.languages) {
+    const c = /^zh/i.test(l) ? (/tw|hk|mo|hant/i.test(l) ? 'zh-TW' : 'zh-CN') : /^pt/i.test(l) ? 'pt-BR' : l.slice(0, 2).toLowerCase();
+    if (all.includes(c)) return c;
+  }
+  return 'en';
+})();
+document.documentElement.lang = LANG; if (LANG !== 'en') document.documentElement.className = 'wait'; // no flash of English
+const texts = l => fetch('/lang/' + l + '.txt', {cache: 'no-cache'}).then(r => r.ok ? r.text() : Promise.reject()).then(s => s.split('\n')), first = texts(LANG);
+</script>
+<style>
+/* Black and white like the logo; the two colours are the apps' own: BatteryHub green, Fresh11 blue.
+   --cut is the end of the logo's strokes: a tight corner on top, a long one below. */
+:root{--bg:#0a0a0a;--text:#fafafa;--dim:#a6a6a6;--ink:#0a0a0a;--green:#6ccb5f;--blue:#4cc2ff;--paper:#f1f1ee;--cut:1em .75em 1.7em 1em;--gut:clamp(18px,4.4vw,64px);--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-width:none;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:0}
+body{user-select:none;-webkit-user-select:none;background:var(--bg);color:var(--text);font:400 18px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.brand,.big{font-family:Unbounded,"Segoe UI Variable Display",system-ui,sans-serif;font-weight:700;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(38px,7vw,104px)}
+h3{font-size:21px;line-height:1.3;font-weight:650}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+img,video,svg{display:block;max-width:100%}img,a{-webkit-user-drag:none}video,img{height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}.wait body{opacity:0}body{transition:opacity .3s}
+.btn{display:inline-block;padding:.8em 1.6em;border-radius:var(--cut);background:var(--ink);color:#fff;font-weight:650;text-decoration:none;transition:border-radius .35s var(--out),translate .35s var(--out)}
+.btn:hover{border-radius:1.7em 1em 1em .75em;translate:0 -3px}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+nav{position:fixed;left:50%;translate:-50% 0;top:16px;z-index:9;width:min(100% - 2*var(--gut),1100px);display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);padding:10px 12px 10px 20px;border-radius:20px 16px 32px 20px;background:linear-gradient(180deg,#ffffff1a,#ffffff05 60%),#0b0b0bb0;-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);box-shadow:inset 0 1px 0 #ffffff52,inset 0 0 0 1px #ffffff1f,inset 0 -10px 18px -12px #ffffff38,0 14px 40px #0007}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;font-size:17px;text-decoration:none}.brand svg{width:28px;fill:currentColor}
+nav a:not(.brand){text-decoration:none;color:#c9c9c9;font-size:16px}nav a:not(.brand):hover{color:#fff}
+.lang{padding:11px 14px;border-radius:12px 10px 20px 12px;background:#ffffff1f;font-weight:650;font-size:15px}.lang:hover{background:#ffffff38}
+
+.flag{display:block;flex:none;width:24px;height:16px;border-radius:4px;background:url(/batteryhub/img/flags.webp) calc(var(--f,3)*-24px) 0/552px 16px;box-shadow:0 0 0 1px #ffffff2e}
+.langs{grid-template-columns:1fr 1fr;gap:2px;position:fixed;inset:84px max(var(--gut),50vw - 550px) auto auto;margin:0;width:min(440px,100vw - 24px);max-height:calc(100dvh - 104px);overflow:auto;scrollbar-width:none;padding:10px;border:1px solid #ffffff1c;border-radius:20px 16px 38px 20px;background:#0f0f0ff2;color:var(--text);box-shadow:0 40px 90px #000c;transition:opacity .2s,translate .3s var(--out),display .3s allow-discrete,overlay .3s allow-discrete;opacity:0;translate:0 -10px}
+.langs:popover-open{display:grid;opacity:1;translate:0 0}@starting-style{.langs:popover-open{opacity:0;translate:0 -10px}}
+.langs button{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:13px 11px 18px 13px;font-size:15px;text-align:left;transition:background .2s}.langs button:hover{background:#ffffff1f}.langs [aria-current]{background:var(--green);color:var(--ink)}
+:root:is(:lang(vi),:lang(cs),:lang(hu),:lang(ro),:lang(sv),:lang(tr),:lang(fr)) :is(h2,.big){line-height:1.12}
+:root:is(:lang(bn),:lang(th),:lang(ja),:lang(ko),:lang(zh)) :is(h1,h2,.big,.junk){letter-spacing:0}:root:is(:lang(bn),:lang(th)) :is(h1,h2,.big){line-height:1.3}:root:is(:lang(ja),:lang(ko),:lang(zh)) h2{line-height:1.2}:root:is(:lang(ja),:lang(ko),:lang(zh)) .big{line-height:1.45}
+:root:is(:lang(ja),:lang(zh)) :is(h2,p){word-break:auto-phrase;line-break:strict}:root:lang(ko){word-break:keep-all}
+
+/* Hero: the logo as liquid metal, drawn by the shader below. It stays put while the page slides over it. */
+.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:clip;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:100px var(--gut) clamp(26px,4.5vh,52px);touch-action:pan-y;cursor:grab}
+.hero:active{cursor:grabbing}
+#metal{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.still{position:absolute;z-index:-1}
+.still{display:none;fill:#e9e9e9;inset:14% 6% auto auto;width:min(44vw,70vh);height:auto}.nogl .still{display:block;fill:#262626}.nogl #metal{display:none}
+h1{font-size:clamp(38px,min(8.7vw,20vh),200px);font-weight:800;letter-spacing:-.06em;line-height:.98;pointer-events:none}
+h1{opacity:calc(1.35 - var(--s,0)*3.4)}h1>span,h1 b{display:block}h1 b{font-weight:inherit;clip-path:inset(-.1em -100vw 0);padding-bottom:.24em;margin-bottom:-.24em;white-space:nowrap}
+h1 i{display:block;font-style:normal;animation:rise 1.2s var(--out) both;transform:translateX(calc(var(--s,0)*-32vw))}h1 b+b i{animation-delay:.12s;transform:translateX(calc(var(--s,0)*32vw))}
+@keyframes rise{from{translate:0 115%;rotate:4deg}}
+.under{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-top:clamp(18px,3vh,34px);animation:late 1s .45s var(--out) both}
+@keyframes late{from{opacity:0;translate:0 24px}}
+.under>*{opacity:calc(1 - var(--s,0)*2.6)}.under p{max-width:33em;color:#d2d2d2;font-size:clamp(16px,1.35vw,20px);line-height:1.5}
+.go{display:flex;gap:10px;flex:none}.go .btn{color:var(--ink);background:var(--green)}.go .btn+.btn{background:var(--blue)}
+main{overflow-x:clip}footer{position:relative;z-index:2}
+/* Between the panels the metal melts into the next thing; the words lie behind it. */
+.gap{position:relative;height:150vh;touch-action:pan-y;cursor:grab;view-timeline:--gap}.gap:active{cursor:grabbing}
+.gap>div{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:flex;flex-direction:column;padding:clamp(84px,12vh,130px) var(--gut) 13vh}
+.gap h2,.gap h2>span{flex:1;display:flex;flex-direction:column;justify-content:space-between}.gap h2{font-size:min(14vw,29vh);font-weight:800;letter-spacing:-.065em;line-height:1.02;text-wrap:nowrap}
+.gap h2 i{display:block;font-style:normal}.gap h2 i+i{text-align:right}
+.gap p{position:absolute;inset:auto var(--gut) clamp(26px,5vh,56px);text-align:center;color:#d2d2d2;font-size:clamp(16px,1.35vw,20px)}
+.gap form{flex-wrap:wrap;position:absolute;inset:auto var(--gut) clamp(26px,5vh,56px);display:flex;justify-content:center;gap:10px;cursor:auto}
+.gap input{user-select:text;-webkit-user-select:text;width:min(15em,52vw);font:inherit;font-weight:650;color:#fff;background:#0f0f0fd0;border:0;border-radius:var(--cut);padding:.8em 1.4em;box-shadow:inset 0 0 0 2px #ffffff40}.gap input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--green)}
+.gap input{flex:0 1 auto;min-width:0}.gap .btn{white-space:nowrap;padding-inline:1.3em;background:var(--green);color:var(--ink)}.nogl .gap form{display:none}
+.skins{flex-basis:100%;display:flex;justify-content:center;gap:12px;margin-bottom:6px}
+.skins button{width:52px;height:38px;border-radius:14px 11px 22px 14px;box-shadow:0 0 0 1px #ffffff30;transition:scale .35s var(--out),box-shadow .2s}.skins button:hover{scale:1.12}.skins [aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #fff}
+.skins button:nth-child(1){background:linear-gradient(170deg,#fff,#888 38%,#111 52%,#ccc 78%,#333)}.skins button:nth-child(2){background:linear-gradient(170deg,#fff3c0,#e0a62c 38%,#4a2c05 52%,#ffd97a 78%,#7a4d0c)}
+.skins button:nth-child(3){background:linear-gradient(120deg,#ff7ad1,#8d7bff,#4ce3ff,#8dff9a,#ffe66b)}.skins button:nth-child(4){background:linear-gradient(170deg,#ffe28a,#ff7a1a 35%,#5c0a00 60%,#ff3d00)}
+#juice{position:fixed;inset:0;width:100%;height:100%;max-width:none;z-index:8}#juice text{font:800 min(26vw,40vh)/1 Unbounded,"Segoe UI",sans-serif;letter-spacing:-.06em;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.panel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(34vw circle at var(--px,-99vw) var(--py,-99vw),#ffffff52,#fff0)}.rest::before{background:radial-gradient(34vw circle at var(--px,-99vw) var(--py,-99vw),#6ccb5f40,#4cc2ff20 50%,#fff0)}
+.wall{margin:clamp(44px,6vw,90px) calc(-1*var(--gut)) 0;overflow:hidden;display:grid;gap:12px;-webkit-mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000)}
+.wall div{display:flex;width:max-content;animation:run 60s linear infinite}.wall div+div{animation-direction:reverse;animation-duration:74s}.wall:hover div{animation-play-state:paused}
+.wall span{display:flex;align-items:center;gap:.7em;margin-right:12px;padding:.7em 1.2em;border-radius:var(--cut);background:#0a0a0a;color:#fafafa;font-weight:600;font-size:17px;white-space:nowrap}
+.wall i{width:26px;height:13px;border-radius:4px;box-shadow:0 0 0 1.5px #ffffff90;background:linear-gradient(90deg,var(--c,var(--green)) calc(var(--l)*1%),#0000 0) content-box;padding:2px}
+#oops{position:fixed;inset:0;z-index:20;background:#0a6fc2;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:0 max(8vw,24px);font-size:clamp(19px,2.1vw,32px);line-height:1.4;cursor:pointer}
+#oops b{font:400 clamp(90px,13vw,200px)/1 "Segoe UI",system-ui,sans-serif}#oops p{max-width:26em}#oops small{font-size:.62em;opacity:.85}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+.gap h2 i{animation:slide linear both;animation-timeline:--gap;animation-range:cover}.gap h2 i+i{--d:-1}@keyframes slide{from{translate:calc(var(--d,1)*-14vw) 0}40%,60%{animation-timing-function:linear}to{translate:calc(var(--d,1)*9vw) 0}}
+}}
+
+
+.panel{position:relative;z-index:3;margin:0 clamp(8px,1.2vw,18px) clamp(8px,1.2vw,18px);padding:clamp(56px,8vw,130px) var(--gut);color:var(--ink);border-radius:clamp(30px,4.4vw,64px) clamp(24px,3.4vw,48px) clamp(60px,11vw,170px) clamp(30px,4.4vw,64px)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,6vw,100px);align-items:center}
+.panel p{font-size:clamp(18px,1.6vw,22px);max-width:32em;margin-top:26px}
+.hubp{background:var(--green)}
+.card{width:min(100%,430px);margin-inline:auto;border-radius:18px;rotate:4deg;box-shadow:0 40px 70px -20px #0b2a07b0;transform:perspective(900px) rotateX(calc(var(--ty,0)*-13deg)) rotateY(calc(var(--tx,0)*16deg));transition:transform .5s var(--out)}
+.bar{margin-top:clamp(44px,6vw,90px);height:104px;background:#000;color:#fff;border-radius:20px 16px 34px 20px;display:flex;align-items:center;justify-content:flex-end;gap:26px;padding:0 30px;overflow:hidden}
+.bar video{width:480px;flex:none}.bar p{margin:0 auto 0 0;font-size:18px;color:#b5b5b5}.bar time{font-size:13px;line-height:1.35;text-align:right;white-space:nowrap}
+.big{font-weight:600;font-size:clamp(24px,3.5vw,50px)!important;line-height:1.38;letter-spacing:-.035em;max-width:none!important;margin-top:clamp(50px,7vw,100px)!important}
+.big b{font-weight:inherit;background:var(--ink);color:var(--green);padding:.02em .4em .08em;border-radius:.45em .35em .75em .45em;white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.f11{background:var(--blue)}
+.tag{display:inline-block;margin-bottom:24px;padding:.35em 1em;border-radius:var(--cut);background:var(--ink);color:var(--blue);font-weight:650;font-size:16px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:17px 0;border-bottom:2px solid #0a0a0a30;text-align:left;font-weight:650;font-size:clamp(18px,1.7vw,23px);line-height:1.3}
+.sw i{flex:none;width:66px;height:36px;border-radius:18px;box-shadow:inset 0 0 0 3px var(--ink);position:relative;transition:background .25s}
+.sw i::after{content:"";position:absolute;left:8px;top:8px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:left .35s var(--out),background .25s}
+.sw[aria-checked=true] i{background:var(--ink)}.sw[aria-checked=true] i::after{left:38px;background:var(--blue)}
+.sw[aria-checked=false] span{text-decoration:line-through;opacity:.62}
+.say{min-height:3.2em;margin-top:20px!important;font-weight:600}
+.shots{display:grid;grid-template-columns:1.72fr 1fr;gap:18px;margin-top:clamp(44px,6vw,90px);align-items:end}
+.shots img{border-radius:16px 13px 30px 16px;width:100%}
+.note{font-size:15px!important}
+
+.rest{background:var(--paper)}
+.list{list-style:none;margin-top:clamp(30px,4vw,60px)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 40px;padding:24px 0;border-top:2px solid #0a0a0a1f}
+.list h3{font-size:clamp(20px,2vw,28px)}.list p{margin:0;font-size:18px}
+footer{padding:clamp(70px,10vw,150px) var(--gut) 48px;overflow:clip;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end}
+@media(min-width:821px){footer h2{font-size:min(5.6vw,13vh);max-width:11.5em}}footer h2 a{text-decoration-thickness:.06em}
+footer .foot{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:clamp(50px,7vw,100px);color:var(--dim)}
+footer p{margin-top:40px;color:var(--dim);max-width:34em}
+
+/* The scrollbar is a battery: full at the top, flat at the bottom. */
+html::-webkit-scrollbar{display:none}
+#cell{position:fixed;z-index:9;right:14px;top:50%;translate:0 -50%;width:22px;height:132px;padding:3px;border-radius:8px;background:#0a0a0ad9;box-shadow:0 0 0 2px #fafafa,0 6px 24px #0005;cursor:grab;touch-action:none;transition:scale .3s var(--out)}
+#cell::before{content:"";position:absolute;left:6px;right:6px;top:-8px;height:4px;border-radius:3px 3px 0 0;background:#fafafa}
+#cell:hover,#cell:active{scale:1.18}#cell:active{cursor:grabbing}
+#cell i{display:block;height:100%;border-radius:4px;background:var(--green);transform-origin:bottom;transform:scaleY(calc(1 - var(--p,0)*.94));transition:background .3s}
+#cell[data-l=mid] i{background:#f5cf4b}#cell[data-l=low] i{background:#ff5c5c}
+#cell b{position:absolute;right:34px;top:50%;translate:6px -50%;padding:.3em .7em;border-radius:12px 10px 20px 12px;background:#0a0a0a;color:#fafafa;font:650 14px/1.3 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0;transition:.25s var(--out);pointer-events:none}
+#cell:hover b,#cell:active b,#cell[data-l=low] b{opacity:1;translate:0 -50%}
+@media(pointer:coarse){#cell{display:none}}
+
+/* Motion tied to scrolling; without support everything simply stands in its final place. */
+.show{perspective:1500px;margin-top:clamp(44px,6vw,90px)}.show video{width:min(100%,860px,78vh);margin-inline:auto;border-radius:22px 18px 44px 22px;box-shadow:0 50px 90px -30px #0b2a07c0}
+.big s{text-decoration:none}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+.panel{transform-origin:top;animation:dock linear both;animation-timeline:view();animation-range:entry 0% entry 60%}@keyframes dock{from{scale:.96}}
+.show video{animation:stand linear both;animation-timeline:view();animation-range:entry 0% cover 48%}@keyframes stand{from{transform:rotateX(38deg) scale(.8) translateY(-4%)}}
+.big s{animation:lit linear both;animation-timeline:view();animation-range:cover 12% cover 34%}@keyframes lit{from{opacity:.16}}
+.shots img{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 40%}.shots img+img{animation-range:entry 20% cover 48%}@keyframes up{from{translate:0 110px;rotate:3deg}}
+}}
+.junk{margin:clamp(44px,6vw,90px) calc(-1*var(--gut)) 0;overflow:hidden;background:var(--ink);color:var(--blue);rotate:-1.6deg;scale:1.03;height:1.9em;font:700 clamp(30px,5vw,76px)/1.9 Unbounded,"Segoe UI Variable Display",system-ui,sans-serif;letter-spacing:-.04em;white-space:nowrap;position:relative}
+.junk div{display:flex;width:max-content;animation:run 38s linear infinite}@keyframes run{to{transform:translateX(-50%)}}
+.junk span[data-k]{display:block;padding-right:.9em;max-width:16em;overflow:hidden;transition:max-width .9s var(--out),opacity .4s,padding .9s var(--out)}
+.junk span.off{max-width:0;opacity:0;padding:0}
+.junk em{position:absolute;inset:0;text-align:center;font-style:normal;opacity:0;translate:0 60%;transition:.7s .5s var(--out)}.junk.quiet em{opacity:1;translate:0 0}
+.list li{position:relative;transition:padding .45s var(--out)}.list li::before{content:"";position:absolute;inset:0 calc(-.5*var(--gut));background:var(--ink);border-radius:20px 16px 36px 20px;scale:1 0;transform-origin:bottom;transition:scale .45s var(--out)}
+.list li>*{position:relative;transition:color .25s}@media(hover:hover){.list li:hover::before{scale:1 1}.list li:hover>*{color:#fafafa}.list li:hover{padding-left:16px}}
+.sign{margin:clamp(40px,6vw,90px) calc(-1*var(--gut)) -48px;padding-inline:.04em;font:800 19.6vw/.82 Unbounded,"Segoe UI Variable Display",system-ui,sans-serif;letter-spacing:-.075em;text-align:center;white-space:nowrap;height:.72em;overflow:hidden;color:transparent;background:radial-gradient(circle 26vw at var(--fx,30%) var(--fy,40%),#fff,var(--green) 28%,var(--blue) 62%,#1b1b1b 100%) #1b1b1b;background-clip:text;-webkit-background-clip:text}
+
+@media(max-width:820px){.two,.shots,.list li{grid-template-columns:minmax(0,1fr)}.bar{padding:0 16px;gap:14px}.bar time,.bar p{display:none}.bar{height:76px}.under{flex-direction:column;align-items:flex-start}h1{font-size:min(9.2vw,76px)}nav{width:calc(100% - 24px)}nav .x{display:none}.bar{justify-content:center}.bar video{width:min(336px,100%);flex:initial}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:820px){.gap h2{font-size:min(15.4vw,22vh)}.gap>div{padding-block:15vh 19vh}.gap:last-child>div{padding-bottom:29vh}#cell{scale:.6;transform-origin:100% 50%;right:2px}.langs{inset:80px 12px auto auto}.langs button{padding:9px 8px;gap:9px;font-size:14px}footer{padding-top:44vh}}
+</style>
+</head>
+<body>
+<nav>
+<a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 138 129"><path d="M32.0 0.1L127.5 0.0L130.5 0.4L133.5 1.7L134.7 2.6L135.7 3.5L137.4 6.2L137.9 7.7L138.2 9.7L137.8 12.5L137.0 14.5L135.8 17.0L134.6 19.0L133.4 20.5L130.0 23.9L128.2 25.2L126.2 26.4L124.5 27.3L122.0 28.2L118.0 29.0L82.2 29.0L41.5 29.0L36.5 29.8L32.0 31.4L28.0 33.9L25.7 35.8L24.1 37.5L6.6 61.0L0.9 68.2L0.4 68.8L0.2 68.8L0.0 67.2L0.0 29.7L0.3 26.7L0.8 24.2L1.7 21.2L2.7 18.7L5.2 14.7L8.0 11.2L11.2 8.4L15.2 5.5L19.7 3.1L23.7 1.5L27.7 0.6Z"/><path d="M39.5 44.3L116.0 44.3L117.7 44.7L119.7 45.8L121.0 47.2L121.7 48.7L122.2 51.2L121.7 53.7L119.5 58.2L117.3 61.5L114.5 65.0L112.0 67.1L110.2 68.4L108.2 69.5L105.2 70.8L102.2 71.6L99.5 72.0L48.7 72.1L46.7 72.4L44.7 73.0L43.2 73.7L41.7 74.7L38.8 77.5L37.2 80.2L36.6 82.0L36.3 84.0L36.2 101.0L35.9 104.0L34.8 107.7L33.5 110.7L31.9 113.2L30.5 115.0L27.5 117.9L18.2 125.0L13.7 128.1L11.2 129.1L10.0 129.2L7.5 129.2L4.7 128.2L3.5 127.4L2.3 126.2L1.5 125.0L0.6 123.2L0.0 119.5L0.0 102.2L0.1 100.5L0.0 88.0L0.9 82.2L2.6 77.5L4.3 74.2L7.1 70.2L11.8 65.0L24.0 52.1L27.5 49.2L31.5 46.7L36.2 44.9Z"/></svg>ferloom</a>
+<a class="x" href="/batteryhub/">BatteryHub</a><a class="x" href="#fresh11">Fresh11</a><a href="https://discord.gg/aVp2E7a9tb">Discord</a><a class="x" href="https://github.com/ferloom">GitHub</a>
+<button class="lang" id="lang" type="button" popovertarget="langs" aria-label="Language"><i class="flag"></i></button>
+<div popover id="langs" class="langs"><button type="button" data-lang="en" lang="en"><i class="flag" style="--f:3"></i>English</button><button type="button" data-lang="bn" lang="bn"><i class="flag" style="--f:0"></i>বাংলা</button><button type="button" data-lang="cs" lang="cs"><i class="flag" style="--f:1"></i>Čeština</button><button type="button" data-lang="de" lang="de"><i class="flag" style="--f:2"></i>Deutsch</button><button type="button" data-lang="es" lang="es"><i class="flag" style="--f:4"></i>Español</button><button type="button" data-lang="fr" lang="fr"><i class="flag" style="--f:5"></i>Français</button><button type="button" data-lang="hu" lang="hu"><i class="flag" style="--f:6"></i>Magyar</button><button type="button" data-lang="id" lang="id"><i class="flag" style="--f:7"></i>Bahasa Indonesia</button><button type="button" data-lang="it" lang="it"><i class="flag" style="--f:8"></i>Italiano</button><button type="button" data-lang="ja" lang="ja"><i class="flag" style="--f:9"></i>日本語</button><button type="button" data-lang="ko" lang="ko"><i class="flag" style="--f:10"></i>한국어</button><button type="button" data-lang="nl" lang="nl"><i class="flag" style="--f:11"></i>Nederlands</button><button type="button" data-lang="pl" lang="pl"><i class="flag" style="--f:12"></i>Polski</button><button type="button" data-lang="pt-BR" lang="pt-BR"><i class="flag" style="--f:13"></i>Português (Brasil)</button><button type="button" data-lang="ro" lang="ro"><i class="flag" style="--f:14"></i>Română</button><button type="button" data-lang="ru" lang="ru"><i class="flag" style="--f:15"></i>Русский</button><button type="button" data-lang="sv" lang="sv"><i class="flag" style="--f:16"></i>Svenska</button><button type="button" data-lang="th" lang="th"><i class="flag" style="--f:17"></i>ไทย</button><button type="button" data-lang="tr" lang="tr"><i class="flag" style="--f:18"></i>Türkçe</button><button type="button" data-lang="uk" lang="uk"><i class="flag" style="--f:19"></i>Українська</button><button type="button" data-lang="vi" lang="vi"><i class="flag" style="--f:20"></i>Tiếng Việt</button><button type="button" data-lang="zh-CN" lang="zh-CN"><i class="flag" style="--f:21"></i>简体中文</button><button type="button" data-lang="zh-TW" lang="zh-TW"><i class="flag" style="--f:22"></i>繁體中文</button></div>
+</nav>
+
+<canvas id="metal" aria-hidden="true"></canvas>
+<header class="hero" id="hero">
+<svg class="still" aria-hidden="true" viewBox="0 0 138 129"><path d="M32.0 0.1L127.5 0.0L130.5 0.4L133.5 1.7L134.7 2.6L135.7 3.5L137.4 6.2L137.9 7.7L138.2 9.7L137.8 12.5L137.0 14.5L135.8 17.0L134.6 19.0L133.4 20.5L130.0 23.9L128.2 25.2L126.2 26.4L124.5 27.3L122.0 28.2L118.0 29.0L82.2 29.0L41.5 29.0L36.5 29.8L32.0 31.4L28.0 33.9L25.7 35.8L24.1 37.5L6.6 61.0L0.9 68.2L0.4 68.8L0.2 68.8L0.0 67.2L0.0 29.7L0.3 26.7L0.8 24.2L1.7 21.2L2.7 18.7L5.2 14.7L8.0 11.2L11.2 8.4L15.2 5.5L19.7 3.1L23.7 1.5L27.7 0.6Z"/><path d="M39.5 44.3L116.0 44.3L117.7 44.7L119.7 45.8L121.0 47.2L121.7 48.7L122.2 51.2L121.7 53.7L119.5 58.2L117.3 61.5L114.5 65.0L112.0 67.1L110.2 68.4L108.2 69.5L105.2 70.8L102.2 71.6L99.5 72.0L48.7 72.1L46.7 72.4L44.7 73.0L43.2 73.7L41.7 74.7L38.8 77.5L37.2 80.2L36.6 82.0L36.3 84.0L36.2 101.0L35.9 104.0L34.8 107.7L33.5 110.7L31.9 113.2L30.5 115.0L27.5 117.9L18.2 125.0L13.7 128.1L11.2 129.1L10.0 129.2L7.5 129.2L4.7 128.2L3.5 127.4L2.3 126.2L1.5 125.0L0.6 123.2L0.0 119.5L0.0 102.2L0.1 100.5L0.0 88.0L0.9 82.2L2.6 77.5L4.3 74.2L7.1 70.2L11.8 65.0L24.0 52.1L27.5 49.2L31.5 46.7L36.2 44.9Z"/></svg>
+<h1><span data-t="h1"><b><i>I make Windows</i></b><b><i>less annoying.</i></b></span></h1>
+<div class="under">
+<p><span data-t="intro">Hi, I'm ferloom, a developer from Poland. I write small, fast apps and pick fights with anything that eats your RAM for no reason. The logo spins, by the way. Grab it.</span></p>
+<div class="go"><a class="btn" href="#batteryhub">BatteryHub</a><a class="btn" href="#fresh11">Fresh11</a></div>
+</div>
+</header>
+
+<main>
+<section class="gap"><div>
+<h2><span data-t="gap1"><i>First,</i><i>batteries.</i></span></h2>
+<p id="yours"></p>
+</div></section>
+
+<section class="panel hubp" id="batteryhub">
+<div class="two">
+<div>
+<h2>BatteryHub</h2>
+<p><span data-t="hub">Your mouse always dies in the worst possible moment. So I put its battery right on the taskbar, next to the clock. Headset, keyboard and controller too. It's free, open source and written in Rust.</span></p>
+<div class="acts"><a class="btn" href="/batteryhub/"><span data-t="hubgo">Check out BatteryHub</span></a><a class="btn line" href="/batteryhub/devices-list"><span data-t="hubknow">Does it know my mouse?</span></a></div>
+</div>
+<video class="card" src="/batteryhub/vid/card-mouse.mp4" poster="/batteryhub/vid/card-mouse.webp" width="699" height="540" muted loop playsinline preload="none" aria-label="BatteryHub: Logitech G PRO X SUPERLIGHT, 91%"></video>
+</div>
+<div class="bar"><p><span data-t="bar">It just sits there. That's the point.</span></p><video src="/batteryhub/vid/strip-line.mp4" poster="/batteryhub/vid/strip-line.webp" width="1008" height="144" muted loop playsinline preload="none" aria-label="91%, 84%, 48%, 17%, 83% 71%"></video><time id="clock"></time></div>
+<div class="show"><video src="/batteryhub/vid/dashboard.mp4" poster="/batteryhub/vid/dashboard.webp" muted loop playsinline preload="none" aria-label="BatteryHub: My devices"></video></div>
+<p class="big" data-t="big">It started as a small tool. Now it has <b data-n="downloads">203,000</b> downloads, <b data-n="stars">2,433</b> stars on GitHub, <b>23</b> languages and a Discord full of people with very unusual mice.</p>
+<div class="wall" aria-hidden="true"><div><span><i style="--l:91"></i>Logitech G PRO X SUPERLIGHT</span><span><i style="--l:64"></i>Razer BlackShark V2 Pro</span><span><i style="--l:38;--c:#f5cf4b"></i>DualSense</span><span><i style="--l:77"></i>ATK A9 Ultimate</span><span><i style="--l:83"></i>Keychron Q1 Max</span><span><i style="--l:52"></i>Pulsar X2 V2</span><span><i style="--l:70"></i>HyperX Cloud III Wireless</span><span><i style="--l:16;--c:#ff5c5c"></i>VXE R1 SE</span><span><i style="--l:88"></i>LAMZU Atlantis</span><span><i style="--l:91"></i>Logitech G PRO X SUPERLIGHT</span><span><i style="--l:64"></i>Razer BlackShark V2 Pro</span><span><i style="--l:38;--c:#f5cf4b"></i>DualSense</span><span><i style="--l:77"></i>ATK A9 Ultimate</span><span><i style="--l:83"></i>Keychron Q1 Max</span><span><i style="--l:52"></i>Pulsar X2 V2</span><span><i style="--l:70"></i>HyperX Cloud III Wireless</span><span><i style="--l:16;--c:#ff5c5c"></i>VXE R1 SE</span><span><i style="--l:88"></i>LAMZU Atlantis</span></div><div><span><i style="--l:46"></i>Razer Viper Ultimate</span><span><i style="--l:80"></i>Sony WH-1000XM5</span><span><i style="--l:59"></i>VGN Dragonfly F1 SE</span><span><i style="--l:95"></i>Roccat Kone XP Air</span><span><i style="--l:72"></i>Keychron Q6 HE</span><span><i style="--l:62"></i>GameSir Cyclone 2</span><span><i style="--l:34;--c:#f5cf4b"></i>LAMZU Thorn</span><span><i style="--l:12;--c:#ff5c5c"></i>Glorious Model O</span><span><i style="--l:67"></i>SteelSeries Arctis Nova 7</span><span><i style="--l:46"></i>Razer Viper Ultimate</span><span><i style="--l:80"></i>Sony WH-1000XM5</span><span><i style="--l:59"></i>VGN Dragonfly F1 SE</span><span><i style="--l:95"></i>Roccat Kone XP Air</span><span><i style="--l:72"></i>Keychron Q6 HE</span><span><i style="--l:62"></i>GameSir Cyclone 2</span><span><i style="--l:34;--c:#f5cf4b"></i>LAMZU Thorn</span><span><i style="--l:12;--c:#ff5c5c"></i>Glorious Model O</span><span><i style="--l:67"></i>SteelSeries Arctis Nova 7</span></div></div>
+</section>
+
+<section class="gap"><div>
+<h2><span data-t="gap2"><i>Then,</i><i>Windows.</i></span></h2>
+<p><span data-t="spin">Go on, spin it. Just don't click it five times.</span></p>
+</div></section>
+
+<section class="panel f11" id="fresh11">
+<div class="two">
+<div>
+<span class="tag"><span data-t="tag">Still cooking</span></span>
+<h2>Fresh11</h2>
+<p><span data-t="f11">A Windows 11 optimizer. Pick a plan, hit Start, go make a coffee. It switches off the tracking, the ads and the background stuff, throws out the apps you never asked for and installs the ones you actually use.</span></p>
+<p><span data-t="date">There's no release date yet. It comes out when it's ready, not when a calendar says so.</span></p>
+<div class="acts"><a class="btn" href="https://discord.gg/aVp2E7a9tb"><span data-t="follow">Follow it on Discord</span></a></div>
+</div>
+<div id="sws">
+<button class="sw" role="switch" aria-checked="true" type="button"><span><span data-t="s0">Telemetry</span></span><i></i></button>
+<button class="sw" role="switch" aria-checked="true" type="button"><span><span data-t="s1">Ads in a system you paid for</span></span><i></i></button>
+<button class="sw" role="switch" aria-checked="true" type="button"><span><span data-t="s2">Widgets nobody opens</span></span><i></i></button>
+<button class="sw" role="switch" aria-checked="true" type="button"><span><span data-t="s3">OneDrive, again</span></span><i></i></button>
+<p class="say" id="say" aria-live="polite"></p>
+</div>
+</div>
+<div class="junk" aria-hidden="true"><div><span data-k="0"><span data-t="s0">Telemetry</span></span><span data-k="1"><span data-t="j1">Ads</span></span><span data-k="2"><span data-t="j2">Widgets</span></span><span data-k="3">OneDrive</span><span data-k="0"><span data-t="diag">“Diagnostic data”</span></span><span data-k="1"><span data-t="suggest">Suggested apps</span></span><span data-k="2"><span data-t="weather">Weather in Fahrenheit</span></span><span data-k="3"><span data-t="backup">Back up your folders?</span></span><span data-k="0"><span data-t="s0">Telemetry</span></span><span data-k="1"><span data-t="j1">Ads</span></span><span data-k="2"><span data-t="j2">Widgets</span></span><span data-k="3">OneDrive</span><span data-k="0"><span data-t="diag">“Diagnostic data”</span></span><span data-k="1"><span data-t="suggest">Suggested apps</span></span><span data-k="2"><span data-t="weather">Weather in Fahrenheit</span></span><span data-k="3"><span data-t="backup">Back up your folders?</span></span><span data-k="0"><span data-t="s0">Telemetry</span></span><span data-k="1"><span data-t="j1">Ads</span></span><span data-k="2"><span data-t="j2">Widgets</span></span><span data-k="3">OneDrive</span><span data-k="0"><span data-t="diag">“Diagnostic data”</span></span><span data-k="1"><span data-t="suggest">Suggested apps</span></span><span data-k="2"><span data-t="weather">Weather in Fahrenheit</span></span><span data-k="3"><span data-t="backup">Back up your folders?</span></span><span data-k="0"><span data-t="s0">Telemetry</span></span><span data-k="1"><span data-t="j1">Ads</span></span><span data-k="2"><span data-t="j2">Widgets</span></span><span data-k="3">OneDrive</span><span data-k="0"><span data-t="diag">“Diagnostic data”</span></span><span data-k="1"><span data-t="suggest">Suggested apps</span></span><span data-k="2"><span data-t="weather">Weather in Fahrenheit</span></span><span data-k="3"><span data-t="backup">Back up your folders?</span></span></div><em><span data-t="quiet">ahh, quiet.</span></em></div>
+<div class="shots"><img src="img/fresh11-plan.webp" width="1004" height="359" loading="lazy" alt="Fresh11: choosing a plan"><img src="img/fresh11-setup.webp" width="644" height="232" loading="lazy" alt="Fresh11: Getting your PC ready, 23% complete"></div>
+<p class="note"><span data-t="note">Screenshots from a test build. Things will still move around.</span></p>
+</section>
+
+<section class="panel rest">
+<h2><span data-t="rest">Also on my desk</span></h2>
+<ul class="list">
+<li><h3>Tray Tunes</h3><p><span data-t="tray">A tiny music player remote that lives in the system tray. Rust, still being built.</span></p></li>
+<li><h3><a href="https://sidekey.xyz">sidekey</a></h3><p><span data-t="side">A site for managing Apple signing certificates. Yes, the Windows guy made an Apple thing.</span></p></li>
+<li><h3><a href="https://github.com/ferloom/GTAV-Mod-Manager">GTA V Mod Manager</a></h3><p><span data-t="gta">Puts mods into GTA V and takes them out again. Two buttons, no drama.</span></p></li>
+<li><h3><a href="https://github.com/ferloom/TwitchProxyBot">TwitchProxyBot</a></h3><p><span data-t="twitch">A fake Twitch bot panel. It does nothing at all, but it looks great doing it.</span></p></li>
+</ul>
+</section>
+<section class="gap"><div>
+<h2><span data-t="gap3"><i>Your</i><i>turn.</i></span></h2>
+<form id="nick"><div class="skins"><button type="button" data-skin="-1" aria-pressed="true" aria-label="Chrome"></button><button type="button" data-skin="0" aria-pressed="false" aria-label="Gold"></button><button type="button" data-skin="1" aria-pressed="false" aria-label="Oil"></button><button type="button" data-skin="2" aria-pressed="false" aria-label="Lava"></button></div><input maxlength="8" autocomplete="off" spellcheck="false" enterkeyhint="done"><button class="btn"><span data-t="save">Save as wallpaper</span></button></form>
+</div></section>
+</main>
+
+<footer>
+<h2><span data-t="weird">Got a weird mouse? <a href="https://discord.gg/aVp2E7a9tb">Come say hi.</a></span></h2>
+<p><span data-t="foot">Bugs, ideas and new devices all land on the same Discord: ferloom lab. I code on Windows and Arch (yes, btw).</span><span id="online"></span></p>
+<div class="foot"><a href="https://github.com/ferloom">GitHub</a><a href="https://discord.gg/aVp2E7a9tb">Discord</a><a href="/donate/"><span data-t="coffee">Buy me a coffee</span></a></div>
+<div class="sign" aria-hidden="true">ferloom</div>
+</footer>
+<div id="oops" role="alertdialog" hidden><b>:(</b>
+<p><span data-t="oops">You clicked Windows five times and it got upset. We're collecting absolutely nothing, and then you can go back.</span></p>
+<p>100%</p><small><span data-t="stop">Just a joke, your PC is fine. Click anywhere. Stop code: TOLD_YOU_SO</span></small></div>
+<svg id="juice" aria-hidden="true" hidden><path/><text x="50%" y="50%"/></svg>
+<div id="cell" aria-hidden="true"><i></i><b></b></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KEYS = 'title h1 intro gap1 hub hubgo hubknow bar big gap2 spin tag f11 date follow s0 s1 s2 s3 j0 j1 j2 diag suggest weather backup quiet note rest tray side gta twitch gap3 save weird foot online coffee oops stop nick hi made full yours charging low recharge say0 say1 say2 say3 say4 language'.split(' '); let T = null; // the texts of the language on screen; null until they arrive
+const num = n => n.toLocaleString(LANG + '-u-nu-latn');
+
+// ---- the metal ----
+// One full-screen shader: rays march into a distance field, blown up like a balloon and polished like chrome.
+// The field holds four shapes (logo, battery, window, mouse), and scrolling melts one into the next.
+const hero = $('#hero'), cv = $('#metal'), FRAG = `#version 300 es
+precision highp float;
+uniform vec2 mid, light, rot, tap; uniform float unit, t, hit, glow, born, level, dim; uniform vec4 shape; uniform vec3 skin; uniform sampler2D field; out vec4 o;
+const vec3 G = vec3(.25, .95, .2), B = vec3(.06, .5, 1.);
+float R, H, soft;
+mat2 turn(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+float map(vec3 p) {
+  float d = dot(texture(field, p.xy / 3. + .5), shape), r = length(p.xy - tap);
+  d += (.017 + soft * .1) * sin(p.x * 5. + t * 1.1) * sin(p.y * 6. - t * .9) + .05 * sin(r * 16. - hit * 13.) * exp(-hit * 2.4 - r * 1.1);
+  float f = length(vec2(max(d + R, 0.), p.z * R / H)) - R;
+  if (born > .002) f = mix(f, length(p) - .55 - .05 * sin(p.x * 7. + t * 6.) * sin(p.y * 6. + t * 5.), born);
+  return f;
+}
+float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+vec3 room(vec3 d) { // what the metal sees: slow waves of light and dark, two soft boxes, a green lamp, a blue one and the cursor
+  float v = .5 + .5 * sin(d.y * 6.2 + 1.9 * sin(d.x * 2.1 + t * .23) + 1.3 * sin(d.z * 2.4 - t * .17) + .6);
+  vec3 c = mix(vec3(.012, .014, .018), vec3(.98, 1.02, 1.08), smoothstep(.34, .98, v) * (.62 + .38 * d.y));
+  c += .9 * smoothstep(.55, .8, d.y) * smoothstep(1., .86, d.y);
+  float m = .3 + 1.15 * smoothstep(.0, 1., v); c *= 1.25;
+  c = mix(c, G * 1.35 * m + c * .16, .95 * smoothstep(.66, .97, dot(d, normalize(vec3(-.9, -.42, .1)))));
+  c = mix(c, B * 1.7 * m + c * .16, .95 * smoothstep(.64, .97, dot(d, normalize(vec3(.92, -.3, .05)))));
+  return c + 1.5 * pow(max(dot(d, normalize(vec3(light * 1.3, .8))), 0.), 50.);
+}
+void main() {
+  vec2 p = (gl_FragCoord.xy - mid) / unit;
+  float w = .5 + .5 * sin(t * .3); vec2 l1 = p - vec2(-1.5 - .3 * w, -.7), l2 = p - vec2(1.3, .1 + .3 * w);
+  R = dot(shape, vec4(.2, .2, .24, .3)); H = dot(shape, vec4(.27, .25, .24, .34));
+  soft = 1. - max(max(shape.x, shape.y), max(shape.z, shape.w));
+  vec3 air = G * (.085 + .1 * shape.y) * exp(-.75 * dot(l1, l1)) + B * (.13 + .1 * shape.z) * exp(-.7 * dot(l2, l2)), col = vec3(0);
+  for (float i = 0.; i < 3.; i++) { float y = p.y - .75 + i * .3 - .34 * sin(p.x * (.9 + i * .25) + t * (.13 + i * .04) + i * 2.) - .12 * sin(p.x * 2.3 - t * .21 + i); // northern lights
+    air += mix(G, B, .5 + .5 * sin(p.x * .8 + i * 1.7 + t * .1)) * (y > 0. ? exp(-y * 2.6) : exp(y * 22.)) * (.045 + .03 * sin(p.x * 9. + 3. * sin(p.x * 2.1 + t * .3) + t * .4 + i)); }
+  float a = 0.;
+  if (dot(p, p) < 2.1) {
+    vec3 ro = vec3(0, 0, 5), rd = normalize(vec3(p, 0) - ro); float b = dot(ro, rd);
+    ro.yz *= turn(rot.y); rd.yz *= turn(rot.y); ro.xz *= turn(rot.x); rd.xz *= turn(rot.x);
+    float s = -b - 1.5, end = -b + 1.5, d = 1., near = 1., at = s;
+    for (int i = 0; i < 80; i++) { d = map(ro + rd * s); if (d < near) { near = d; at = s; } if (d < .0015 || s > end) break; s += d * .74; }
+    a = 1. - smoothstep(.0015, .0015 + 1.2 / unit, near);
+    if (a > 0.) {
+      vec3 h = ro + rd * at; vec2 e = vec2(.011, 0);
+      vec3 n = normalize(vec3(map(h + e.xyy) - map(h - e.xyy), map(h + e.yxy) - map(h - e.yxy), map(h + e.yyx) - map(h - e.yyx)));
+      vec3 m = reflect(rd, n); float f = pow(1. - max(dot(-rd, n), 0.), 4.);
+      m.xz *= turn(-rot.x); m.yz *= turn(-rot.y);
+      vec3 c = room(m) * mix(vec3(.86, .89, .93), vec3(1), f);
+      float lum = dot(c, vec3(.33)), film = .5 * dot(-rd, n) + .3 * h.y + .2 * h.x; // skins: gold, oil, lava
+      c = mix(c, lum * vec3(1.5, .92, .3) + vec3(.05, .02, 0.), skin.x);
+      c = mix(c, c * .25 + (.12 + lum) * (.62 + .6 * cos(6.283 * (vec3(0., .33, .67) + film * 1.7 + t * .04))), skin.y);
+      c = mix(c, vec3(1.5, .95, .5) * vec3(smoothstep(.02, .5, lum), smoothstep(.25, 1.3, lum), smoothstep(.9, 1.8, lum)) + vec3(.09, .008, 0.), skin.z);
+      float fill = shape.y * smoothstep(.33, .29, abs(h.y)) * smoothstep(-.8, -.76, h.x) * smoothstep(level + .04, level, h.x);
+      vec3 juice = level < -.4 ? vec3(1., .16, .12) : G; // a flat battery is red
+      c = mix(c, c * juice * 1.5 + juice * (.3 + .25 * (n.x * light.x + n.y * light.y)), fill);
+      c = mix(c, c * vec3(.32, .72, 1.25) + B * .13, .85 * shape.z * (1. - .8 * (skin.x + skin.y + skin.z)));
+      c = c * (1. + c * .12) / (1. + c * .55); col = c * glow * mix(1., mix(.3, 1., smoothstep(-1.05, -.35, p.y)), shape.x * dim);
+    }
+  }
+  float grain = hash(gl_FragCoord.xy + fract(t) * 61.); // alpha 0 with a colour adds light to whatever lies behind the canvas
+  o = vec4(pow(max(col, 0.), vec3(.82)) * a + (pow(max(air, 0.) * glow, vec3(.9)) + grain * .016) * (1. - a), a);
+}`;
+const N = 256, layers = []; let mine = null; // the visitor's own battery, once the browser tells; it never leaves the page
+const box = (x, y, w, h, r) => { const a = Math.abs(x) - w + r, b = Math.abs(y) - h + r; return Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - r; };
+const charge = () => -.74 + 1.36 * Math.max(mine ? mine.level : .8, .13); // the right end of the battery's filling
+function sdf(shape) { // signed distance on a grid of N x N, in units of half the logo's width
+  let s = new Float32Array(N * N); const g = [1, 4, 6, 4, 1];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) s[y * N + x] = shape(((x + .5) / N - .5) * 3, ((y + .5) / N - .5) * 3);
+  for (let pass = 0; pass < 6; pass++) { const o = new Float32Array(N * N), dx = pass % 2 ? N : 1; for (let i = 0; i < N * N; i++) { let v = 0; for (let k = -2; k < 3; k++) v += g[k + 2] * s[clamp(i + k * dx, 0, N * N - 1)]; o[i] = v / 16; } s = o; } // softened, so that corners look poured
+  return s;
+}
+const segs = [];
+for (const path of $$('.still path')) {
+  const v = path.getAttribute('d').match(/-?[\d.]+/g).map(Number), n = v.length / 2;
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n; segs.push([v[2 * i], v[2 * i + 1], v[2 * j], v[2 * j + 1]].map((c, k) => k % 2 ? (64.5 - c) / 69 : (c - 69) / 69)); }
+}
+const shapes = [
+  (X, Y) => {
+    let m = 9, inside = false;
+    for (const [a, b, c, d] of segs) {
+      const u = c - a, v = d - b, k = clamp(((X - a) * u + (Y - b) * v) / (u * u + v * v || 1), 0, 1); m = Math.min(m, (X - a - k * u) ** 2 + (Y - b - k * v) ** 2);
+      if (b > Y !== d > Y && X < a + (Y - b) / v * u) inside = !inside;
+    }
+    return Math.sqrt(m) * (inside ? -1 : 1);
+  },
+  (x, y) => { const e = charge(), w = (e + .74) / 2; return Math.min(Math.max(box(x + .06, y, .94, .5, .22), -box(x + .06, y, .78, .34, .1)), box(x - 1.02, y, .07, .2, .06), box(x - e + w, y, w, .24, .07)); },
+  (x, y) => box(Math.abs(x) - .46, Math.abs(y) - .46, .4, .4, .1),
+  (x, y) => Math.min(Math.max(box(x, y, .57, .92, .55), -box(x, y - .6, .012, .5, .01), -box(x, y - .12, .7, .012, .01), -box(x, y - .5, .1, .21, .1)), box(x, y - .5, .05, .15, .05)),
+];
+function written(text) { // Felzenszwalb's exact distance transform of the text, inside and outside, on a grid twice as fine
+  const M = N * 2, c = Object.assign(document.createElement('canvas'), {width: M, height: M}).getContext('2d', {willReadFrequently: true}), font = s => c.font = `800 ${s}px Unbounded, "Segoe UI", sans-serif`;
+  font(100); const wide = c.measureText(text).width; font(Math.min(100 * M * .8 / wide, M * .5)); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, M / 2, M / 2);
+  const px = c.getImageData(0, 0, M, M).data, pass = (f, at, step) => {
+    const v = [0], z = [-1e9], q = new Float32Array(M); for (let i = 0; i < M; i++) q[i] = f[at + i * step];
+    for (let i = 1; i < M; i++) { let s; while ((s = (q[i] + i * i - q[v.at(-1)] - v.at(-1) ** 2) / (2 * i - 2 * v.at(-1))) <= z.at(-1)) { v.pop(); z.pop(); } v.push(i); z.push(s); }
+    for (let i = 0, k = 0; i < M; i++) { while (k + 1 < v.length && z[k + 1] < i) k++; f[at + i * step] = (i - v[k]) ** 2 + q[v[k]]; }
+  }, far = inside => { const f = new Float32Array(M * M).map((_, i) => px[i * 4 + 3] > 127 === inside ? 0 : 1e6); for (let i = 0; i < M; i++) pass(f, i, M); for (let i = 0; i < M; i++) pass(f, i * M, 1); return f; };
+  const out = far(true), inn = far(false);
+  return sdf((x, y) => { const i = Math.round((.5 - y / 3) * M - .5) * M + Math.round((x / 3 + .5) * M - .5); return (Math.sqrt(out[i]) - Math.sqrt(inn[i])) * 3 / M; });
+}
+let write = () => {}, wallpaper = () => {}, dress = () => {}, rebirth = () => {};
+(() => {
+  const gl = cv.getContext('webgl2', {antialias: false, powerPreference: 'low-power'}), no = () => root.classList.add('nogl');
+  if (!gl) return no();
+  const pr = gl.createProgram();
+  for (const [k, s] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'], [gl.FRAGMENT_SHADER, FRAG]]) { const h = gl.createShader(k); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(pr, h); }
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.error(gl.getShaderInfoLog(gl.getAttachedShaders(pr)[1])); return no(); }
+  gl.useProgram(pr); const u = Object.fromEntries('mid light rot tap unit t hit glow born level dim shape skin'.split(' ').map(n => [n, gl.getUniformLocation(pr, n)]));
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  let word, logo, typed = false; // the logo and the typed word take turns in the first layer
+  const pour = list => { list.forEach(i => layers[i] = sdf(shapes[i])); logo ||= layers[0]; layers[0] = typed && word ? word : logo; const all = new Float32Array(N * N * 4); layers.forEach((s, c) => s.forEach((v, i) => all[i * 4 + c] = v)); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, N, N, 0, gl.RGBA, gl.FLOAT, all); };
+  pour([0, 1, 2, 3]);
+
+  let sharp = Math.min(devicePixelRatio * 1.4, 1.75), W, H, places, mx = 0, my = 0, lx = 0, ly = 0, spin = 0, vel = 0, down = null, hit = 9, tap = [0, 0], T = 0, last = 0, raf = 0, slow = 0, n = 0, cx, cy, unit, melt = 0, was = 0, now3 = 0, pokes = 0;
+  const skin = [0, 0, 0]; let wear = -1;
+  dress = j => { wear = j; hit = 0; tap = [0, 0]; wake(); };
+  rebirth = () => { T = spin = vel = melt = 0; wake(); };
+  write = text => { word = written(text); if (typed) { pour([]); hit = 0; tap = [0, 0]; } wake(); };
+  const stops = [...$$('.gap'), $('footer')];
+  const measure = () => {
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * sharp; cv.height = H * sharp; gl.viewport(0, 0, cv.width, cv.height);
+    places = W < 820 ? [[W * .5, H * .36, Math.min(W * .4, H * .24)], [W * .5, H * .5, Math.min(W * .4, H * .3)], [W * .5, H * .5, Math.min(W * .42, H * .28)], [W * .5, H * .5, Math.min(W * .38, H * .3)], [W * .5, H * .27, Math.min(W * .3, H * .16)]]
+      : [[W * .68, H * .41, Math.min(W * .21, H * .305)], [W * .5, H * .5, Math.min(W * .22, H * .34)], [W * .5, H * .5, Math.min(W * .15, H * .245)], [W * .5, H * .5, Math.min(W * .27, H * .5)], [W * .81, H * .43, Math.min(W * .17, H * .29)]];
+  };
+  function draw(now) {
+    const dt = Math.min(now - (last || now), 50) / 1000, tops = stops.map(e => e.getBoundingClientRect()), fresh = !last; last = now; T += dt; hit += dt;
+    skin.forEach((v, j) => skin[j] = v + ((wear === j) - v) * (calm ? 1 : 1 - Math.exp(-dt * 4)));
+    if (!down) { vel += (Math.round(spin / 6.2832) * 6.2832 - spin) * 9 * dt; vel *= Math.exp(-1.9 * dt); spin += vel * dt; }
+    lx += (mx - lx) * Math.min(1, dt * 5); ly += (my - ly) * Math.min(1, dt * 5);
+    // where the melting is: 0 logo, 1 battery, 2 window, 3 mouse
+    const aim = tops.reduce((sum, b) => { return sum + clamp((H * .95 - b.top) / (H * .95), 0, 1); }, 0); melt = calm || fresh ? aim : melt + (aim - melt) * (1 - Math.exp(-dt * 9));
+    const i = Math.min(3, Math.floor(melt)), x = melt - i, k = x * x * (3 - 2 * x), shape = [0, 0, 0, 0]; const layer = [0, 1, 2, 0, 3]; shape[layer[i]] = 1 - k; shape[layer[i + 1]] = k; if (typed !== melt > 1.5) { typed = !typed; pour([]); }
+    [cx, cy, unit] = places[i].map((v, j) => v + (places[i + 1][j] - v) * k);
+    const s = clamp(scrollY / H, 0, 1), born = calm ? 0 : Math.exp(-T * T * 2.2); if (s !== was) hero.style.setProperty('--s', was = s);
+    gl.uniform2f(u.mid, cx * sharp, cv.height - cy * sharp); gl.uniform1f(u.unit, unit * sharp); gl.uniform4fv(u.shape, shape); gl.uniform3fv(u.skin, skin);
+    gl.uniform2f(u.light, lx, ly); gl.uniform1f(u.t, T); gl.uniform1f(u.hit, hit); gl.uniform2f(u.tap, ...tap); gl.uniform1f(u.glow, 1 - born * .7); gl.uniform1f(u.born, born); gl.uniform1f(u.level, charge()); gl.uniform1f(u.dim, +!typed); now3 = i + k;
+    gl.uniform2f(u.rot, -.42 + Math.sin(T * .55) * .22 + lx * .45 + spin + Math.sin(k * 3.1416) * 1.1 - born * 3, .16 + Math.cos(T * .4) * .07 - ly * .3);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (T > 1 && dt < .05) { slow += dt; if (++n === 40) { if (slow / n > .022 && sharp > .5) { sharp *= .75; measure(); } n = slow = 0; } } // a weak graphics card gets fewer pixels
+    raf = !calm && (s < 1 || tops.some(b => b.top < H && b.bottom > 0)) ? requestAnimationFrame(draw) : 0;
+  }
+  const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(draw); } };
+  measure(); wake(); new ResizeObserver(() => { measure(); wake(); }).observe(cv); addEventListener('scroll', wake, {passive: true});
+  addEventListener('pointermove', e => {
+    mx = e.clientX / innerWidth * 2 - 1; my = 1 - e.clientY / innerHeight * 2;
+    if (down) { const d = (e.clientX - down.x) / unit * 1.1; down.x = e.clientX; spin += d; vel = vel * .6 + d * 60 * .4; wake(); }
+  });
+  addEventListener('pointerdown', e => { if (e.button || e.target.closest('a,button,input,.panel,nav,#cell,#oops')) return; down = {x: e.clientX}; vel = 0; hit = 0; tap = [clamp((e.clientX - cx) / unit, -1.2, 1.2), clamp((cy - e.clientY) / unit, -1.2, 1.2)]; wake();
+    if (Math.abs(now3 - 2) < .2 && Math.hypot(e.clientX - cx, e.clientY - cy) < unit * 1.3 && ++pokes === 5) { pokes = 0; setTimeout(() => $('#oops').hidden = false, 250); } });
+  wallpaper = name => { // one big frame of the word alone, over the page's black
+    const w = 2560, h = 1440, o = Object.assign(document.createElement('canvas'), {width: w, height: h}), c = o.getContext('2d');
+    cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); gl.uniform2f(u.mid, w / 2, h / 2); gl.uniform1f(u.unit, 760); gl.uniform4f(u.shape, 1, 0, 0, 0); gl.uniform2f(u.rot, -.25, .14); gl.uniform1f(u.hit, 9); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    c.fillStyle = '#0a0a0a'; c.fillRect(0, 0, w, h); c.drawImage(cv, 0, 0); measure(); wake();
+    o.toBlob(b => { const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(b), download: name + '.png'}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); });
+  };
+  for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { down = null; vel = clamp(vel, -14, 14); });
+  cv.addEventListener('webglcontextlost', no);
+  navigator.getBattery?.().then(b => { const read = () => { mine = {level: b.level, plugged: b.charging}; pour([1]); yours(); wake(); }; read(); b.onlevelchange = b.onchargingchange = read; }).catch(() => {});
+})();
+// ---- your name in metal, the blue screen, who is on Discord ----
+const nick = $('#nick input'), hello = () => nick.value.trim() || (T ? T.hi : 'hi');
+let typing; nick.oninput = () => { clearTimeout(typing); typing = setTimeout(() => write(hello()), 120); };
+$('#nick').onsubmit = e => { e.preventDefault(); clearTimeout(typing); write(hello()); wallpaper(hello()); };
+$$('[data-skin]').forEach(b => b.onclick = () => { dress(+b.dataset.skin); $$('[data-skin]').forEach(o => o.setAttribute('aria-pressed', o === b)); });
+$('#oops').onclick = () => $('#oops').hidden = true; addEventListener('keydown', () => $('#oops').hidden = true);
+fetch('https://discord.com/api/v10/invites/aVp2E7a9tb?with_counts=true').then(r => r.json()).then(d => { if (d.approximate_presence_count) { online = d.approximate_presence_count; lang(); } }).catch(() => {});
+let online = 0;
+function yours() {
+  if (!T) return;
+  nick.placeholder = nick.ariaLabel = T.nick; document.fonts.load('800 40px Unbounded', hello()).catch(() => {}).then(() => write(hello()));
+  $('#online').textContent = online ? ' ' + T.online.replace('{n}', num(online)) : '';
+  const n = mine && Math.round(mine.level * 100);
+  $('#yours').textContent = !mine ? T.made : mine.plugged && n === 100 ? T.full : T[mine.plugged ? 'charging' : n < 20 ? 'low' : 'yours'].replace('{n}', n);
+}
+
+// ---- scroll battery ----
+const cell = $('#cell');
+function level() {
+  const p = clamp(scrollY / (root.scrollHeight - innerHeight || 1), 0, 1), left = Math.round(100 - p * 100);
+  hero.style.visibility = scrollY >= hero.clientHeight ? 'hidden' : ''; // or the headline peeks out beside the panels
+  cell.style.setProperty('--p', p); cell.dataset.l = left > 45 ? 'ok' : left > 12 ? 'mid' : 'low';
+  cell.lastChild.textContent = left > 2 || !T ? left + '%' : T.recharge;
+}
+addEventListener('scroll', level, {passive: true}); new ResizeObserver(level).observe(document.body);
+const pull = e => { const b = cell.getBoundingClientRect(); scrollTo({top: clamp((e.clientY - b.top) / b.height, 0, 1) * (root.scrollHeight - innerHeight), behavior: 'instant'}); };
+cell.addEventListener('pointerdown', e => {
+  if (T && cell.lastChild.textContent === T.recharge) return flood('#6ccb5f', () => {
+    scrollTo({top: 0, behavior: 'instant'}); rebirth(); $$('.hero h1 i, .under').forEach(e => e.getAnimations().forEach(a => a.currentTime = 0));
+  }, true);
+  cell.setPointerCapture(e.pointerId); pull(e); cell.onpointermove = pull;
+});
+for (const k of ['pointerup', 'pointercancel']) cell.addEventListener(k, () => cell.onpointermove = null);
+
+// ---- a wave that washes over the page while it jumps somewhere else ----
+const juice = $('#juice'), ease = x => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2;
+function flood(color, jump, charging) {
+  if (calm) return jump();
+  if (!juice.hasAttribute('hidden')) return;
+  const [wave, label] = juice.children, t0 = performance.now(), hold = charging ? 520 : 60; let jumped = false;
+  wave.style.fill = color; juice.removeAttribute('hidden');
+  requestAnimationFrame(function step(now) {
+    const e = now - t0, W = innerWidth, H = innerHeight, a = clamp(e / 650, 0, 1), b = clamp((e - 650 - hold) / 700, 0, 1);
+    const edge = (x, k) => H * (1 - ease(x)) + Math.sin(x * Math.PI) * H * .07 * (Math.sin(k * 7 + e / 130) + .5 * Math.sin(k * 13 - e / 90)), line = x => Array.from({length: 49}, (_, i) => (i * W / 48).toFixed(0) + ' ' + edge(x, i / 48).toFixed(1));
+    wave.setAttribute('d', 'M' + line(a).join('L') + 'L' + (b ? line(b).reverse().join('L') : `${W} ${H}L0 ${H}`) + 'Z');
+    label.textContent = charging ? Math.round(ease(clamp(e / (650 + hold), 0, 1)) * 100) + '%' : ''; label.style.opacity = clamp(a * 3 - 1.4, 0, 1) * (1 - clamp(b * 4, 0, 1));
+    if (a === 1 && !jumped) { jumped = true; jump(); }
+    if (b < 1) requestAnimationFrame(step); else juice.setAttribute('hidden', '');
+  });
+}
+addEventListener('click', e => {
+  const a = e.target.closest?.('a[href^="#"]'), to = a && $(a.getAttribute('href')); if (!to || e.ctrlKey || e.shiftKey || e.metaKey) return;
+  e.preventDefault(); flood(getComputedStyle(to).backgroundColor, () => { to.scrollIntoView({behavior: 'instant'}); history.replaceState(null, '', a.hash); });
+});
+
+// ---- things that follow the cursor, words that light up ----
+const card = $('.card'), sign = $('.sign');
+card.addEventListener('pointermove', e => { const b = card.getBoundingClientRect(); card.style.setProperty('--tx', (e.clientX - b.left) / b.width * 2 - 1); card.style.setProperty('--ty', (e.clientY - b.top) / b.height * 2 - 1); });
+card.addEventListener('pointerleave', () => { card.style.setProperty('--tx', 0); card.style.setProperty('--ty', 0); });
+for (const e of $$('.panel')) e.addEventListener('pointermove', m => { const b = e.getBoundingClientRect(); e.style.setProperty('--px', m.clientX - b.left + 'px'); e.style.setProperty('--py', m.clientY - b.top + 'px'); });
+$('footer').addEventListener('pointermove', e => { const b = sign.getBoundingClientRect(); sign.style.setProperty('--fx', e.clientX - b.left + 'px'); sign.style.setProperty('--fy', e.clientY - b.top + 'px'); });
+
+// ---- switches ----
+const sws = $$('.sw');
+function say() {
+  const isOff = s => s.getAttribute('aria-checked') === 'false', off = sws.filter(isOff).length;
+  sws.forEach((s, i) => $$('.junk [data-k="' + i + '"]').forEach(e => e.classList.toggle('off', isOff(s)))); $('.junk').classList.toggle('quiet', off === sws.length);
+  if (T) $('#say').textContent = T['say' + off];
+}
+sws.forEach(s => s.onclick = () => { s.setAttribute('aria-checked', s.getAttribute('aria-checked') === 'false'); say(); });
+
+// ---- language, clock, films, live numbers ----
+const stats = {downloads: 203000, stars: 2433};
+const two = (s, tag) => s.split('|').map(x => tag ? `<${tag}><i>${x}</i></${tag}>` : `<i>${x}</i>`).join('');
+function lang() {
+  if (!T) return;
+  root.lang = LANG; document.title = T.title; $('#lang').ariaLabel = T.language;
+  $$('.langs button').forEach(b => { b.toggleAttribute('aria-current', b.dataset.lang === LANG); if (b.dataset.lang === LANG) { b.setAttribute('aria-current', 'true'); $('#lang .flag').style.cssText = b.firstChild.style.cssText; } });
+  for (const e of $$('[data-t]')) {
+    const k = e.dataset.t, s = T[k];
+    if (k === 'h1') e.innerHTML = two(s, 'b'); else if (/^gap/.test(k)) e.innerHTML = two(s);
+    else if (k === 'weird') e.innerHTML = s.replace(/\[(.*)\]/, '<a href="https://discord.gg/aVp2E7a9tb">$1</a>');
+    else if (k === 'big') e.innerHTML = s.split(/(\{\w\}|\s+)/).flatMap(w => !w || !w.trim() || w[0] === '{' || !/^(ja|zh|th)/.test(LANG) ? [w] : [...new Intl.Segmenter(LANG, {granularity: 'word'}).segment(w)].map(x => x.segment)) // word by word, each lights up on its own
+      .map(w => !w || !w.trim() ? w : '<s>' + ({'{d}': '<b data-n="downloads"></b>', '{s}': '<b data-n="stars"></b>', '{l}': '<b>23</b>'}[w] || w) + '</s>').join('');
+    else e.textContent = s;
+  }
+  $$('[data-n]').forEach(e => e.textContent = num(stats[e.dataset.n])); say(); clock(); level(); yours(); fit(); root.classList.remove('wait');
+}
+function fit() { // the big lines never wrap, so a long one makes its heading smaller
+  for (const h of $$('h1, .gap h2')) {
+    h.style.fontSize = ''; const room = h.parentElement.clientWidth - 2 * parseFloat(getComputedStyle(h.parentElement).paddingLeft), wide = Math.max(...[...h.querySelectorAll('i')].map(i => { const r = document.createRange(); r.selectNodeContents(i); return r.getBoundingClientRect().width; }));
+    if (wide > room) h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) * room / wide * .99 + 'px';
+  }
+}
+addEventListener('resize', fit); document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', fit);
+const read = lines => { T = Object.fromEntries(KEYS.map((k, i) => [k, lines[i]])); lang(); };
+$$('.langs button').forEach(b => b.onclick = () => { $('#langs').hidePopover(); if (b.dataset.lang === LANG) return; texts(b.dataset.lang).then(l => { LANG = b.dataset.lang; try { localStorage.setItem('lang', LANG); } catch {} read(l); }).catch(() => {}); });
+function clock() { const d = new Date(), l = LANG === 'en' ? 'en-GB' : LANG + '-u-nu-latn'; $('#clock').innerHTML = d.toLocaleTimeString(l, {hour: '2-digit', minute: '2-digit'}) + '<br>' + d.toLocaleDateString(l); }
+setInterval(clock, 10000);
+if (!calm) { // starting a film takes a few frames, so it waits until the scrolling stops
+  const seen = new Set(); let resting = 0;
+  const go = () => { clearTimeout(resting); resting = setTimeout(() => { resting = 0; seen.forEach(v => v.play().catch(() => {})); }, 140); };
+  const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) seen.add(e.target); else { seen.delete(e.target); e.target.pause(); } }); if (!resting) go(); });
+  $$('video').forEach(v => io.observe(v)); addEventListener('scroll', go, {passive: true});
+}
+const repo = 'https://api.github.com/repos/ferloom/Wireless-Device-Battery-Monitor';
+Promise.all([fetch(repo), fetch(repo + '/releases?per_page=100')].map(p => p.then(r => r.ok ? r.json() : Promise.reject()))).then(([r, all]) => {
+  stats.stars = r.stargazers_count; stats.downloads = Math.floor(all.flatMap(x => x.assets).reduce((n, a) => n + a.download_count, 0) / 1000) * 1000; lang();
+}).catch(() => {});
+first.then(read).catch(() => { LANG = 'en'; root.classList.remove('wait'); texts('en').then(read).catch(() => {}); });
+</script>
+</body>
+</html>

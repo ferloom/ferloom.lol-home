@@ -1,0 +1,55 @@
+ferloom: ứng dụng Windows nhỏ và nhanh
+Windows mà|bớt khó chịu.
+Chào, mình là ferloom, lập trình viên đến từ Ba Lan. Mình viết những ứng dụng nhỏ, nhanh và gây sự với mọi thứ ngốn RAM vô cớ. À, logo xoay được đấy. Thử nắm lấy nó xem.
+Trước hết,|pin.
+Chuột lúc nào cũng hết pin đúng lúc tệ nhất. Nên mình đặt mức pin của nó lên thanh tác vụ, ngay cạnh đồng hồ. Cả tai nghe, bàn phím và tay cầm nữa. Miễn phí, mã nguồn mở, viết bằng Rust.
+Xem BatteryHub
+Nó có biết chuột của tôi?
+Nó chỉ nằm đó thôi. Ý tưởng là vậy.
+Ban đầu chỉ là một công cụ nhỏ. Giờ nó có {d} lượt tải, {s} sao trên GitHub, {l} ngôn ngữ và một Discord đầy người dùng những con chuột rất lạ.
+Tiếp theo,|Windows.
+Cứ xoay đi. Chỉ đừng nhấp năm lần.
+Vẫn đang nấu
+Trình tối ưu cho Windows 11. Chọn một gói, bấm Start rồi đi pha cà phê. Nó tắt theo dõi, quảng cáo và những thứ chạy ngầm, bỏ các ứng dụng chẳng ai cần và cài những thứ bạn thật sự dùng.
+Chưa có ngày phát hành. Khi nào xong thì ra mắt, không phải khi lịch bảo.
+Theo dõi trên Discord
+Đo từ xa
+Quảng cáo trong hệ thống đã trả tiền
+Tiện ích chẳng ai mở
+Lại là OneDrive
+Đo từ xa
+Quảng cáo
+Tiện ích
+“Dữ liệu chẩn đoán”
+Ứng dụng đề xuất
+Thời tiết độ F
+Sao lưu thư mục nhé?
+aa, yên tĩnh.
+Ảnh chụp từ bản thử nghiệm. Vẫn sẽ còn thay đổi.
+Còn gì trên bàn mình
+Bộ điều khiển nhạc tí hon nằm ở khay hệ thống. Viết bằng Rust, vẫn đang làm.
+Trang quản lý chứng chỉ Apple. Đúng vậy, dân Windows lại làm đồ cho Apple.
+Đưa mod vào GTA V rồi lại lấy ra. Hai nút, không rắc rối.
+Bảng điều khiển bot Twitch giả. Chẳng làm gì cả, nhưng trông rất ngầu.
+Đến lượt|bạn.
+Lưu hình nền
+Có con chuột lạ? [Ghé chào nhé.]
+Lỗi, ý tưởng và thiết bị mới đều về cùng một Discord: ferloom lab. Mình viết mã trên Windows và Arch (vâng, btw).
+Đang trực tuyến: {n}.
+Mời mình ly cà phê
+Bạn đã nhấp Windows năm lần và nó dỗi rồi. Chúng tôi không thu thập gì cả, sau đó bạn có thể quay lại.
+Đùa thôi, máy của bạn vẫn ổn. Nhấp bất kỳ đâu. Mã: ĐÃ_BẢO_MÀ
+Biệt danh của bạn
+chào
+Trình duyệt không chịu nói bạn còn bao nhiêu pin, nên mình bịa ra mức này.
+Pin của bạn, trực tiếp: 100% và đang cắm sạc. Chán, nhưng đáng nể.
+Pin của bạn, trực tiếp: {n}%.
+Pin của bạn, trực tiếp: {n}%, đang sạc.
+Pin của bạn, trực tiếp: {n}%. Tìm dây sạc đi.
+0%. Nhấp để sạc.
+Cứ gạt đi. Đây chỉ là trang web, không hỏng gì đâu.
+Nhẹ hơn rồi đấy.
+Được một nửa.
+Một cái nữa. Bạn biết cái nào mà.
+Ứng dụng đại khái là vậy. Chỉ là có nhiều công tắc hơn hẳn.
+Ngôn ngữ

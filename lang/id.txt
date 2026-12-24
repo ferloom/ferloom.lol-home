@@ -1,0 +1,55 @@
+ferloom: aplikasi Windows kecil dan cepat
+Windows yang|tak bikin kesal.
+Hai, aku ferloom, developer dari Polandia. Aku bikin aplikasi kecil yang cepat dan melawan apa pun yang memakan RAM tanpa alasan. Logonya bisa diputar, lho. Coba pegang.
+Pertama,|baterai.
+Mouse selalu mati di saat terburuk. Jadi kutaruh baterainya di taskbar, tepat di samping jam. Headset, keyboard, dan controller juga. Gratis, open source, dan ditulis dengan Rust.
+Lihat BatteryHub
+Kenal mouse-ku?
+Cuma diam di situ. Memang itu tujuannya.
+Awalnya cuma alat kecil. Sekarang ada {d} unduhan, {s} bintang di GitHub, {l} bahasa, dan Discord penuh orang dengan mouse yang aneh-aneh.
+Lalu,|Windows.
+Putar saja. Asal jangan diklik lima kali.
+Masih dimasak
+Pengoptimal untuk Windows 11. Pilih rencana, klik Start, lalu bikin kopi. Ia mematikan pelacakan, iklan, dan proses latar, membuang aplikasi yang tak pernah diminta, dan memasang yang benar-benar kamu pakai.
+Belum ada tanggal rilis. Keluar kalau sudah siap, bukan karena kata kalender.
+Ikuti di Discord
+Telemetri
+Iklan di sistem yang sudah dibayar
+Widget yang tak pernah dibuka
+OneDrive, lagi
+Telemetri
+Iklan
+Widget
+“Data diagnostik”
+Aplikasi yang disarankan
+Cuaca dalam Fahrenheit
+Cadangkan foldermu?
+ahh, tenang.
+Tangkapan layar dari versi uji. Masih akan berubah.
+Juga ada di mejaku
+Remote musik mungil di system tray. Rust, masih dibangun.
+Situs untuk mengelola sertifikat Apple. Ya, si orang Windows bikin sesuatu untuk Apple.
+Memasang mod ke GTA V dan mengeluarkannya lagi. Dua tombol, tanpa drama.
+Panel bot Twitch palsu. Tidak melakukan apa-apa, tapi tampilannya keren.
+Sekarang|giliranmu.
+Simpan wallpaper
+Punya mouse aneh? [Mampir, yuk.]
+Bug, ide, dan perangkat baru semuanya masuk ke satu Discord: ferloom lab. Aku ngoding di Windows dan Arch (ya, btw).
+Sedang online: {n}.
+Traktir aku kopi
+Kamu mengklik Windows lima kali dan dia ngambek. Kami tidak mengumpulkan apa pun, setelah itu kamu boleh kembali.
+Cuma bercanda, PC-mu baik-baik saja. Klik di mana saja. Kode: SUDAH_KUBILANG
+Nama panggilanmu
+hai
+Browsermu tak mau bilang sisa bateraimu, jadi yang ini kukarang.
+Ini punyamu, langsung: 100% dan tercolok. Membosankan, tapi terhormat.
+Ini punyamu, langsung: {n}%.
+Ini punyamu, langsung: {n}%, sedang diisi.
+Ini punyamu, langsung: {n}%. Cari kabel.
+0%. Klik untuk mengisi.
+Coba saja. Ini cuma situs web, tak akan merusak apa pun.
+Sudah terasa lebih ringan.
+Setengah jalan.
+Satu lagi. Kamu tahu yang mana.
+Kira-kira begitulah aplikasinya. Hanya saja tombolnya jauh lebih banyak.
+Bahasa

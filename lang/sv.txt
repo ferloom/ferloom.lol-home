@@ -1,0 +1,55 @@
+ferloom: små, snabba Windows-appar
+Windows, fast|mindre jobbigt.
+Hej, jag är ferloom, utvecklare från Polen. Jag skriver små, snabba appar och bråkar med allt som äter ditt RAM utan anledning. Loggan snurrar, förresten. Ta tag i den.
+Först|batterier.
+Musen dör alltid i värsta möjliga ögonblick. Så jag satte dess batteri i aktivitetsfältet, bredvid klockan. Headset, tangentbord och handkontroll också. Gratis, öppen källkod och skrivet i Rust.
+Kolla in BatteryHub
+Känner den igen min mus?
+Den bara sitter där. Det är poängen.
+Det började som ett litet verktyg. Nu har det {d} nedladdningar, {s} stjärnor på GitHub, {l} språk och en Discord full av folk med väldigt ovanliga möss.
+Sedan|Windows.
+Snurra på bara. Men klicka inte fem gånger.
+Puttrar fortfarande
+En optimerare för Windows 11. Välj en plan, tryck på Start och gå och brygg kaffe. Den stänger av spårning, reklam och bakgrundsskräp, slänger appar ingen bett om och installerar dem du faktiskt använder.
+Inget datum än. Den släpps när den är klar, inte när kalendern säger det.
+Följ på Discord
+Telemetri
+Reklam i ett system du betalat för
+Widgetar som ingen öppnar
+OneDrive, igen
+Telemetri
+Reklam
+Widgetar
+”Diagnostikdata”
+Föreslagna appar
+Väder i Fahrenheit
+Säkerhetskopiera mappar?
+ahh, tystnad.
+Skärmbilder från en testversion. Saker kommer att ändras.
+Också på mitt skrivbord
+En pytteliten musikkontroll i systemfältet. Rust, fortfarande under bygge.
+En sajt för att hantera Apple-certifikat. Ja, Windows-snubben gjorde något för Apple.
+Lägger in moddar i GTA V och tar ut dem igen. Två knappar, inget drama.
+En låtsaspanel för Twitch-bottar. Den gör ingenting alls, men med stil.
+Nu är det|din tur.
+Spara som bakgrund
+En konstig mus? [Kom och säg hej.]
+Buggar, idéer och nya enheter hamnar på samma Discord: ferloom lab. Jag kodar på Windows och Arch (ja, btw).
+Online just nu: {n}.
+Bjud mig på kaffe
+Du klickade på Windows fem gånger och nu är det sårat. Vi samlar in absolut ingenting, sedan får du gå tillbaka.
+Bara ett skämt, datorn mår bra. Klicka var som helst. Stoppkod: VAD_VAR_DET_JAG_SA
+Ditt smeknamn
+hej
+Din webbläsare vill inte säga hur mycket batteri du har, så det här är påhittat.
+Det är ditt, live: 100 % och inkopplat. Tråkigt, men respektabelt.
+Det är ditt, live: {n} %.
+Det är ditt, live: {n} %, laddar.
+Det är ditt, live: {n} %. Hitta en kabel.
+0 %. Klicka för att ladda.
+Slå om dem. Det är bara en sajt, inget kan gå sönder.
+Känns redan lättare.
+Halvvägs.
+En till. Du vet vilken.
+Det är i stort sett appen. Fast med många fler reglage.
+Språk

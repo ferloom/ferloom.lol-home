@@ -1,0 +1,55 @@
+ferloom: apps pequenos e rápidos para Windows
+Um Windows|menos chato.
+Oi, eu sou o ferloom, desenvolvedor da Polônia. Faço apps pequenos e rápidos e compro briga com tudo que come sua RAM sem motivo. A logo gira, aliás. Pega ela.
+Primeiro,|baterias.
+Seu mouse sempre morre na pior hora. Então coloquei a bateria dele na barra de tarefas, do lado do relógio. Headset, teclado e controle também. Grátis, de código aberto e escrito em Rust.
+Conhecer o BatteryHub
+Ele conhece meu mouse?
+Ele só fica ali. É essa a ideia.
+Começou como uma ferramentinha. Agora tem {d} downloads, {s} estrelas no GitHub, {l} idiomas e um Discord cheio de gente com mouses bem esquisitos.
+Agora,|Windows.
+Vai, gira. Só não clica cinco vezes.
+Ainda no forno
+Um otimizador para o Windows 11. Escolha um plano, clique em Start e vá fazer um café. Ele desliga o rastreamento, os anúncios e a tralha em segundo plano, joga fora os apps que ninguém pediu e instala os que você usa de verdade.
+Ainda não tem data. Sai quando ficar pronto, não quando o calendário mandar.
+Acompanhe no Discord
+Telemetria
+Anúncios num sistema pago
+Widgets que ninguém abre
+OneDrive, de novo
+Telemetria
+Anúncios
+Widgets
+“Dados de diagnóstico”
+Apps sugeridos
+Clima em Fahrenheit
+Backup das suas pastas?
+ahh, silêncio.
+Capturas de uma versão de teste. Ainda vai mudar coisa.
+Também na minha mesa
+Um controle minúsculo de música que mora na bandeja do sistema. Rust, ainda em obras.
+Um site para gerenciar certificados da Apple. Sim, o cara do Windows fez algo para a Apple.
+Coloca mods no GTA V e tira de volta. Dois botões, zero drama.
+Um painel falso de bots da Twitch. Não faz absolutamente nada, mas faz bonito.
+Sua|vez.
+Salvar como papel de parede
+Tem um mouse esquisito? [Vem dar um oi.]
+Bugs, ideias e novos dispositivos vão todos para o mesmo Discord: ferloom lab. Programo no Windows e no Arch (sim, btw).
+Online agora: {n}.
+Me pague um café
+Você clicou cinco vezes no Windows e ele ficou chateado. Não estamos coletando absolutamente nada, e depois você pode voltar.
+É só brincadeira, seu PC está bem. Clique em qualquer lugar. Código: EU_AVISEI
+Seu nick
+oi
+Seu navegador não quer me contar quanta bateria você tem, então inventei esta.
+É a sua, ao vivo: 100% e na tomada. Sem graça, mas respeitável.
+É a sua, ao vivo: {n}%.
+É a sua, ao vivo: {n}%, carregando.
+É a sua, ao vivo: {n}%. Vai atrás de um cabo.
+0%. Clique para recarregar.
+Pode mexer. É só um site, não quebra nada.
+Já ficou mais leve.
+Metade do caminho.
+Só mais um. Você sabe qual.
+O app é basicamente isso. Só que com muito mais botões.
+Idioma

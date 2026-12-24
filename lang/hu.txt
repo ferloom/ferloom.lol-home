@@ -1,0 +1,55 @@
+ferloom: kicsi, gyors Windows-appok
+Windows, csak|kevésbé idegesítő.
+Szia, ferloom vagyok, fejlesztő Lengyelországból. Kicsi, gyors appokat írok, és összeveszek mindennel, ami ok nélkül zabálja a RAM-ot. A logó amúgy forog. Kapd el.
+Először|az akkuk.
+Az egered mindig a legrosszabbkor merül le. Ezért az akkuja mostantól a tálcán van, az óra mellett. A fejhallgatóé, a billentyűzeté és a kontrolleré is. Ingyenes, nyílt forráskódú, Rustban íródott.
+Irány a BatteryHub
+Ismeri az egeremet?
+Csak ott van. Ez a lényeg.
+Kis eszközként indult. Ma már {d} letöltése, {s} csillaga van a GitHubon, {l} nyelve és egy Discordja, tele nagyon fura egerek gazdáival.
+Aztán|a Windows.
+Pörgesd csak. De ne kattints rá ötször.
+Még fő
+Windows 11-optimalizáló. Válassz egy tervet, nyomd meg a Startot, és menj kávét főzni. Kikapcsolja a követést, a reklámokat és a háttérben futó dolgokat, kidobja a kéretlen appokat, és telepíti azokat, amiket tényleg használsz.
+Még nincs dátum. Akkor jön ki, amikor kész, nem amikor a naptár mondja.
+Kövesd a Discordon
+Telemetria
+Reklám egy kifizetett rendszerben
+Widgetek, amiket senki sem nyit meg
+OneDrive, már megint
+Telemetria
+Reklámok
+Widgetek
+„Diagnosztikai adatok”
+Javasolt appok
+Időjárás Fahrenheitben
+Mentsük a mappáidat?
+ahh, csend.
+Képek egy tesztverzióból. Még változni fog.
+Ami még az asztalomon van
+Apró zenevezérlő az értesítési területen. Rust, még épül.
+Oldal Apple-tanúsítványok kezelésére. Igen, a windowsos srác csinált valamit az Apple-höz.
+Modokat tesz a GTA V-be, és ki is veszi őket. Két gomb, semmi dráma.
+Kamu Twitch-botpanel. Semmit sem csinál, de azt gyönyörűen.
+Most|te jössz.
+Mentés háttérképként
+Fura egered van? [Ugorj be hozzánk.]
+Hibák, ötletek és új eszközök mind ugyanarra a Discordra jönnek: ferloom lab. Windowson és Archon kódolok (igen, btw).
+Most online: {n}.
+Hívj meg egy kávéra
+Ötször kattintottál a Windowsra, és megsértődött. Az égvilágon semmit sem gyűjtünk, utána visszamehetsz.
+Csak vicc, a géped jól van. Kattints bárhová. Kód: ÉN_SZÓLTAM
+A beceneved
+szia
+A böngésződ nem árulja el, mennyi az akkud, úgyhogy ezt én találtam ki.
+Ez a tiéd, élőben: 100% és töltőn. Unalmas, de tisztes.
+Ez a tiéd, élőben: {n}%.
+Ez a tiéd, élőben: {n}%, tölt.
+Ez a tiéd, élőben: {n}%. Keress egy kábelt.
+0%. Kattints a töltéshez.
+Kapcsolgasd. Csak egy weboldal, semmit sem tud elrontani.
+Máris könnyebb.
+Félúton.
+Még egy. Tudod, melyik.
+Nagyjából ennyi az app. Csak sokkal több kapcsolóval.
+Nyelv

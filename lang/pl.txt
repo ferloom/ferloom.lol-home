@@ -1,0 +1,55 @@
+ferloom: małe, szybkie apki na Windowsa
+Windows, który|mniej wkurza.
+Cześć, tu ferloom, programista z Polski. Piszę małe, szybkie apki i ganiam wszystko, co bez powodu zżera ci RAM. A logo się kręci. Złap i zobacz.
+Najpierw|baterie.
+Myszka zawsze pada w najgorszym możliwym momencie. Dlatego jej bateria siedzi teraz na pasku zadań, zaraz obok zegara. Tak samo słuchawki, klawiatura i pad. Za darmo, z otwartym kodem, napisane w Ruście.
+Zobacz BatteryHub
+Czy zna moją myszkę?
+Po prostu tu siedzi. I o to chodzi.
+Zaczęło się od małego narzędzia. Teraz ma {d} pobrań, {s} gwiazdek na GitHubie, {l} języki i Discorda pełnego ludzi z bardzo dziwnymi myszkami.
+A teraz|Windows.
+Kręć śmiało. Tylko nie klikaj w nie pięć razy.
+Jeszcze się gotuje
+Optymalizator do Windowsa 11. Wybierasz plan, klikasz Start i idziesz zrobić kawę. Wyłącza śledzenie, reklamy i graty w tle, wywala apki, o które nikt nie prosił, i instaluje te, których naprawdę używasz.
+Daty premiery jeszcze nie ma. Wyjdzie, jak będzie gotowe, a nie jak kalendarz każe.
+Śledź na Discordzie
+Telemetria
+Reklamy w systemie, za który płacisz
+Widżety, których nikt nie otwiera
+OneDrive, znowu
+Telemetria
+Reklamy
+Widżety
+„Dane diagnostyczne”
+Sugerowane apki
+Pogoda w Fahrenheitach
+Zrobić kopię folderów?
+ahh, cisza.
+Zrzuty z wersji testowej. Jeszcze się pozmienia.
+Co jeszcze mam na biurku
+Malutki pilot do muzyki, który siedzi w zasobniku. Rust, jeszcze w budowie.
+Strona do ogarniania certyfikatów Apple. Tak, ten od Windowsa zrobił coś do Apple.
+Wrzuca mody do GTA V i je stamtąd wyjmuje. Dwa przyciski, zero dramy.
+Udawany panel botów na Twitcha. Nie robi absolutnie nic, ale za to jak wygląda.
+Teraz|ty.
+Zapisz tapetę
+Masz dziwną myszkę? [Wpadnij pogadać.]
+Błędy, pomysły i nowe urządzenia lądują na jednym Discordzie: ferloom lab. Koduję na Windowsie i Archu (tak, btw).
+Teraz online: {n}.
+Postaw mi kawę
+Kliknięto Windowsa pięć razy i się obraził. Nie zbieramy absolutnie niczego, a potem możesz wracać.
+To tylko żart, komputer ma się dobrze. Kliknij gdziekolwiek. Kod: A_NIE_MÓWIŁEM
+Twój nick
+hej
+Twoja przeglądarka nie chce zdradzić, ile masz baterii. Ta jest zmyślona.
+To twoja, na żywo: 100% i na kablu. Nuda, ale szanuję.
+To twoja, na żywo: {n}%.
+To twoja, na żywo: {n}%, ładuje się.
+To twoja, na żywo: {n}%. Leć po kabel.
+0%. Kliknij, naładuję.
+Pstrykaj, to tylko strona. Nic ci nie zepsuje.
+O, już lżej.
+Połowa za tobą.
+Jeszcze jeden, no dawaj.
+I to w sumie cała apka. Tylko że pstryczków jest dużo więcej.
+Język
